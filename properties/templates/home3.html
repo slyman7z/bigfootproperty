@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ignitia Strategies | Premium Cars & Global Shipping</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif']
+                    },
+                    colors: {
+                        navy: '#101C2C',
+                        gold: '#C99A52',
+                        cream: '#F7F7F5'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="font-sans text-slate-800 bg-white">
+
+<!-- NAVBAR -->
+<header class="bg-white sticky top-0 z-50 border-b border-slate-100">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
+
+        <a href="#" class="flex items-center gap-3">
+            <div class="w-11 h-11 bg-navy text-gold flex items-center justify-center font-bold text-xl rounded-lg">I</div>
+            <div>
+                <h1 class="font-display font-extrabold text-lg tracking-wide text-navy">IGNITIA</h1>
+                <p class="text-[9px] tracking-[3px] text-slate-500 uppercase">Strategies</p>
+            </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-9 text-sm font-semibold">
+            <a href="#" class="text-gold">Home</a>
+            <a href="#inventory" class="hover:text-gold">Our Vehicles</a>
+            <a href="#shipping" class="hover:text-gold">Shipping</a>
+            <a href="#about" class="hover:text-gold">About Us</a>
+            <a href="#contact" class="hover:text-gold">Contact</a>
+        </div>
+
+        <a href="#inventory" class="hidden md:block bg-navy text-white px-6 py-3 rounded-md text-sm font-semibold hover:bg-gold transition">
+            Explore Cars →
+        </a>
+
+        <button id="menuBtn" class="lg:hidden text-navy text-2xl" aria-label="Open navigation menu">☰</button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t px-6 py-5 space-y-5">
+        <a href="#" class="block">Home</a>
+        <a href="#inventory" class="block">Our Vehicles</a>
+        <a href="#shipping" class="block">Shipping</a>
+        <a href="#about" class="block">About Us</a>
+        <a href="#contact" class="block">Contact</a>
+    </div>
+</header>
+
+
+<!-- HERO -->
+<section class="bg-navy text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85"
+             class="w-full h-full object-cover" alt="Luxury sports car">
+    </div>
+
+    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-36 grid lg:grid-cols-2 gap-12 items-center">
+
+        <div>
+            <span class="text-gold uppercase tracking-[4px] text-xs font-bold">
+                Premium Automobile Solutions
+            </span>
+
+            <h2 class="font-display text-4xl md:text-6xl font-extrabold leading-tight mt-6">
+                Drive Your <br>
+                <span class="text-gold">Dream.</span> We Deliver.
+            </h2>
+
+            <p class="text-slate-300 mt-7 leading-8 max-w-lg">
+                Discover exceptional vehicles from leading global brands.
+                We make premium car ownership simple through trusted sourcing,
+                competitive pricing and reliable international shipping.
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-9">
+                <a href="#inventory" class="bg-gold text-navy px-7 py-4 rounded-md font-bold hover:bg-white transition">
+                    Explore Our Cars →
+                </a>
+
+                <a href="#contact" class="border border-white/40 px-7 py-4 rounded-md font-semibold hover:bg-white hover:text-navy transition">
+                    Get a Quote
+                </a>
+            </div>
+
+            <div class="flex gap-10 mt-14">
+                <div>
+                    <h3 class="text-3xl font-bold">Global</h3>
+                    <p class="text-slate-400 text-xs mt-1">Vehicle Sourcing</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold">Secure</h3>
+                    <p class="text-slate-400 text-xs mt-1">Shipping Solutions</p>
+                </div>
+                <div>
+                    <h3 class="text-3xl font-bold">Premium</h3>
+                    <p class="text-slate-400 text-xs mt-1">Vehicle Selection</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hidden lg:block">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=85"
+                 alt="Luxury Mercedes Benz"
+                 class="rounded-2xl w-full h-[440px] object-cover shadow-2xl">
+        </div>
+    </div>
+</section>
+
+
+<!-- TRUST STRIP -->
+<section class="bg-cream py-8">
+    <div class="max-w-7xl mx-auto px-5 grid grid-cols-2 md:grid-cols-4 gap-7 text-center">
+        <div>
+            <h3 class="font-bold text-navy">Global Sourcing</h3>
+            <p class="text-xs text-slate-500 mt-1">Vehicles from worldwide markets</p>
+        </div>
+        <div>
+            <h3 class="font-bold text-navy">Quality Selection</h3>
+            <p class="text-xs text-slate-500 mt-1">Carefully selected automobiles</p>
+        </div>
+        <div>
+            <h3 class="font-bold text-navy">Secure Logistics</h3>
+            <p class="text-xs text-slate-500 mt-1">Organised shipping solutions</p>
+        </div>
+        <div>
+            <h3 class="font-bold text-navy">Customer Support</h3>
+            <p class="text-xs text-slate-500 mt-1">Support throughout your purchase</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- INVENTORY -->
+<section id="inventory" class="py-24">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12">
+            <div>
+                <span class="text-gold text-xs font-bold tracking-[3px] uppercase">Our Collection</span>
+                <h2 class="font-display text-3xl md:text-4xl font-extrabold text-navy mt-3">
+                    Featured Vehicles
+                </h2>
+                <p class="text-slate-500 mt-3">Explore our selection of premium automobiles.</p>
+            </div>
+            <a href="#contact" class="text-gold font-bold text-sm">Request a Vehicle →</a>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- CAR 1 -->
+            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
+                <div class="relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85"
+                         class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
+                         alt="Mercedes Benz luxury vehicle">
+                    <span class="absolute top-4 left-4 bg-navy text-white text-xs px-4 py-2 rounded">Featured</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>2023</span><span>Automatic</span><span>Petrol</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy mt-4">Mercedes-Benz E-Class</h3>
+                    <p class="text-sm text-slate-500 mt-2">Elegant design, advanced technology and exceptional comfort.</p>
+                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-slate-400">Starting from</p>
+                            <h4 class="text-xl font-extrabold text-navy">$45,000</h4>
+                        </div>
+                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAR 2 -->
+            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
+                <div class="relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85"
+                         class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
+                         alt="Luxury BMW SUV">
+                    <span class="absolute top-4 left-4 bg-gold text-navy text-xs px-4 py-2 rounded font-bold">Popular</span>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>2022</span><span>Automatic</span><span>Petrol</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy mt-4">BMW X5</h3>
+                    <p class="text-sm text-slate-500 mt-2">A powerful luxury SUV with refined styling and performance.</p>
+                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-slate-400">Starting from</p>
+                            <h4 class="text-xl font-extrabold text-navy">$52,000</h4>
+                        </div>
+                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAR 3 -->
+            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
+                <div class="relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=85"
+                         class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
+                         alt="Porsche luxury car">
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>2023</span><span>Automatic</span><span>Petrol</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy mt-4">Porsche 911 Carrera</h3>
+                    <p class="text-sm text-slate-500 mt-2">Iconic sports car engineering with outstanding driving dynamics.</p>
+                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-slate-400">Starting from</p>
+                            <h4 class="text-xl font-extrabold text-navy">$98,000</h4>
+                        </div>
+                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAR 4 -->
+            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
+                <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=85"
+                     class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
+                     alt="Audi luxury automobile">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>2023</span><span>Automatic</span><span>Petrol</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy mt-4">Audi Q8</h3>
+                    <p class="text-sm text-slate-500 mt-2">Sophisticated SUV design with advanced driving technology.</p>
+                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-slate-400">Starting from</p>
+                            <h4 class="text-xl font-extrabold text-navy">$61,000</h4>
+                        </div>
+                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAR 5 -->
+            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85"
+                     class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
+                     alt="Chevrolet sports car">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>2022</span><span>Automatic</span><span>Petrol</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy mt-4">Chevrolet Camaro</h3>
+                    <p class="text-sm text-slate-500 mt-2">Bold American muscle with thrilling performance.</p>
+                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-slate-400">Starting from</p>
+                            <h4 class="text-xl font-extrabold text-navy">$38,000</h4>
+                        </div>
+                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAR 6 -->
+            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
+                <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=85"
+                     class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
+                     alt="Tesla electric car">
+                <div class="p-6">
+                    <div class="flex justify-between text-xs text-slate-400">
+                        <span>2023</span><span>Automatic</span><span>Electric</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-navy mt-4">Tesla Model 3</h3>
+                    <p class="text-sm text-slate-500 mt-2">Modern electric mobility with smart technology and efficiency.</p>
+                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-slate-400">Starting from</p>
+                            <h4 class="text-xl font-extrabold text-navy">$32,000</h4>
+                        </div>
+                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SHIPPING -->
+<section id="shipping" class="bg-cream py-24">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+
+        <div class="relative">
+            <img src="https://images.unsplash.com/photo-1494412574643-35d324698f54?auto=format&fit=crop&w=1000&q=85"
+                 class="rounded-xl w-full h-[420px] object-cover"
+                 alt="International shipping and cargo logistics">
+
+            <div class="absolute bottom-6 right-6 bg-white p-6 rounded-lg shadow-xl">
+                <h3 class="font-bold text-navy text-lg">Worldwide Delivery</h3>
+                <p class="text-xs text-slate-500 mt-1">Shipping coordination across markets</p>
+            </div>
+        </div>
+
+        <div>
+            <span class="text-gold text-xs font-bold tracking-[3px] uppercase">International Logistics</span>
+            <h2 class="font-display text-3xl md:text-4xl font-extrabold text-navy mt-4 leading-tight">
+                From Our Global Network to Your Doorstep.
+            </h2>
+            <p class="text-slate-500 leading-8 mt-6">
+                Buying a vehicle internationally should be a seamless experience.
+                Ignitia Strategies helps coordinate the process, from vehicle sourcing
+                and purchase documentation to shipping and delivery.
+            </p>
+
+            <div class="space-y-6 mt-8">
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 rounded-lg bg-white text-gold flex items-center justify-center text-xl shrink-0">01</div>
+                    <div>
+                        <h3 class="font-bold text-navy">Vehicle Sourcing</h3>
+                        <p class="text-sm text-slate-500 mt-1">Choose your preferred vehicle from our available inventory or request a specific model.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 rounded-lg bg-white text-gold flex items-center justify-center text-xl shrink-0">02</div>
+                    <div>
+                        <h3 class="font-bold text-navy">Documentation & Purchase</h3>
+                        <p class="text-sm text-slate-500 mt-1">We coordinate the purchase process and relevant vehicle documentation.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <div class="w-12 h-12 rounded-lg bg-white text-gold flex items-center justify-center text-xl shrink-0">03</div>
+                    <div>
+                        <h3 class="font-bold text-navy">Shipping & Delivery</h3>
+                        <p class="text-sm text-slate-500 mt-1">We help coordinate shipping arrangements, destination clearance and delivery.</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#contact" class="inline-block bg-navy text-white px-7 py-4 rounded-md mt-9 hover:bg-gold transition font-semibold">
+                Discuss Shipping Options →
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about" class="py-24">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+            <span class="text-gold text-xs font-bold tracking-[3px] uppercase">About Ignitia Strategies</span>
+            <h2 class="font-display text-3xl md:text-4xl font-extrabold text-navy mt-4 leading-tight">
+                More Than Cars. <br> A Better Ownership Experience.
+            </h2>
+            <p class="text-slate-500 mt-6 leading-8">
+                Ignitia Strategies is focused on connecting customers with quality
+                automobiles and dependable vehicle sourcing and logistics solutions.
+            </p>
+            <p class="text-slate-500 mt-4 leading-8">
+                Our approach combines vehicle selection, transparent communication
+                and organised delivery coordination to make your next vehicle purchase
+                easier and more convenient.
+            </p>
+            <a href="#contact" class="inline-block text-gold font-bold mt-8">Learn More About Us →</a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=85"
+                 class="rounded-xl h-64 w-full object-cover" alt="Premium vehicle">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=85"
+                 class="rounded-xl h-64 w-full object-cover mt-10" alt="Sports car">
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="bg-navy py-20">
+    <div class="max-w-5xl mx-auto px-5 text-center">
+        <span class="text-gold text-xs tracking-[3px] uppercase font-bold">Your Next Vehicle Awaits</span>
+        <h2 class="font-display text-3xl md:text-5xl font-extrabold text-white mt-5">
+            Ready to Find Your Perfect Car?
+        </h2>
+        <p class="text-slate-300 mt-5 max-w-2xl mx-auto leading-7">
+            Tell us what you're looking for. Our team will help you explore available
+            vehicles, pricing and international shipping arrangements.
+        </p>
+        <a href="#contact" class="inline-block bg-gold text-navy font-bold px-9 py-4 rounded-md mt-9 hover:bg-white transition">
+            Start Your Enquiry →
+        </a>
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-cream">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-16">
+
+        <div>
+            <span class="text-gold text-xs font-bold tracking-[3px] uppercase">Get In Touch</span>
+            <h2 class="font-display text-4xl font-extrabold text-navy mt-4">Let's Find Your Next Car.</h2>
+            <p class="text-slate-500 mt-5 leading-8">
+                Have a vehicle in mind? Interested in importing a car?
+                Send us an enquiry and let's discuss your requirements.
+            </p>
+
+            <div class="space-y-6 mt-10">
+                <div class="flex gap-4 items-center">
+                    <div class="bg-white w-12 h-12 rounded-lg flex items-center justify-center text-gold text-xl">✉</div>
+                    <div>
+                        <p class="text-xs text-slate-400">Email Address</p>
+                        <p class="font-bold text-navy">info@ignitiastrategies.com</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 items-center">
+                    <div class="bg-white w-12 h-12 rounded-lg flex items-center justify-center text-gold text-xl">☎</div>
+                    <div>
+                        <p class="text-xs text-slate-400">Phone / WhatsApp</p>
+                        <p class="font-bold text-navy">+234 XXX XXX XXXX</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 items-center">
+                    <div class="bg-white w-12 h-12 rounded-lg flex items-center justify-center text-gold text-xl">⌖</div>
+                    <div>
+                        <p class="text-xs text-slate-400">Location</p>
+                        <p class="font-bold text-navy">Nigeria</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <form class="bg-white p-7 md:p-10 rounded-xl shadow-sm" id="enquiryForm">
+            <h3 class="text-xl font-bold text-navy mb-7">Send an Enquiry</h3>
+
+            <div class="grid md:grid-cols-2 gap-5">
+                <div>
+                    <label class="text-sm font-semibold">Full Name</label>
+                    <input required type="text" placeholder="Your name"
+                           class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold">
+                </div>
+                <div>
+                    <label class="text-sm font-semibold">Phone Number</label>
+                    <input required type="tel" placeholder="+234"
+                           class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold">
+                </div>
+            </div>
+
+            <div class="mt-5">
+                <label class="text-sm font-semibold">Email Address</label>
+                <input required type="email" placeholder="you@example.com"
+                       class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold">
+            </div>
+
+            <div class="mt-5">
+                <label class="text-sm font-semibold">Vehicle of Interest</label>
+                <select class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold">
+                    <option>Select a vehicle</option>
+                    <option>Mercedes-Benz E-Class</option>
+                    <option>BMW X5</option>
+                    <option>Porsche 911 Carrera</option>
+                    <option>Audi Q8</option>
+                    <option>Chevrolet Camaro</option>
+                    <option>Tesla Model 3</option>
+                    <option>Other / Custom Request</option>
+                </select>
+            </div>
+
+            <div class="mt-5">
+                <label class="text-sm font-semibold">Your Message</label>
+                <textarea rows="4" placeholder="Tell us about the car you want..."
+                          class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-navy text-white font-bold py-4 rounded-md mt-6 hover:bg-gold transition">
+                Submit Enquiry →
+            </button>
+            <p id="formMessage" class="hidden text-sm text-green-700 mt-4">Thank you! Please connect this form to your enquiry handling system.</p>
+        </form>
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="bg-[#0A1421] text-white pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 pb-14">
+
+            <div>
+                <h2 class="font-display font-extrabold text-xl tracking-wider">IGNITIA</h2>
+                <p class="text-gold text-[10px] tracking-[4px] mt-1">STRATEGIES</p>
+                <p class="text-slate-400 text-sm leading-7 mt-6">
+                    Connecting you to exceptional automobiles through
+                    premium sourcing and international logistics.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-bold mb-6">Quick Links</h3>
+                <div class="space-y-4 text-sm text-slate-400">
+                    <a href="#" class="block hover:text-gold">Home</a>
+                    <a href="#inventory" class="block hover:text-gold">Our Vehicles</a>
+                    <a href="#shipping" class="block hover:text-gold">Shipping Information</a>
+                    <a href="#about" class="block hover:text-gold">About Us</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-bold mb-6">Our Services</h3>
+                <div class="space-y-4 text-sm text-slate-400">
+                    <p>Luxury Vehicle Sales</p>
+                    <p>International Car Sourcing</p>
+                    <p>Vehicle Importation</p>
+                    <p>Shipping Coordination</p>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-bold mb-6">Contact Us</h3>
+                <div class="space-y-4 text-sm text-slate-400">
+                    <p>info@ignitiastrategies.com</p>
+                    <p>+234 XXX XXX XXXX</p>
+                    <p>Nigeria</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/10 pt-7 flex flex-col md:flex-row justify-between gap-4 text-xs text-slate-500">
+            <p>© 2026 Ignitia Strategies. All rights reserved.</p>
+            <p>Premium Automobiles. Global Reach.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+        });
+    });
+
+    document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('formMessage').classList.remove('hidden');
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1584 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BigFoot Properties | Find Your Place</title>
+    <meta name="description" content="Discover premium homes, residential land and investment properties with BigFoot Property Agency.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#173B57',
+                        powder: '#E8F4FF',
+                        lemon: '#D2ED68',
+                        ink: '#182B3A',
+                        muted: '#748494',
+                        surface: '#F6F9FC'
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: #182B3A;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .hero-bg {
+            background:
+                linear-gradient(90deg, rgba(12, 35, 53, .78) 0%, rgba(12, 35, 53, .30) 65%, rgba(12, 35, 53, .08) 100%),
+                url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat;
+        }
+
+        .property-card img {
+            transition: transform .6s cubic-bezier(.2,.7,.2,1);
+        }
+
+        .property-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .property-card {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .category-button.active {
+            background: #173B57;
+            color: white;
+            border-color: #173B57;
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.show {
+            display: flex;
+        }
+
+        .hero-overlay {
+            background: linear-gradient(0deg, rgba(12,35,53,.25), transparent 60%);
+        }
+
+        .no-results {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+<!-- NAVIGATION -->
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-gray-100">
+
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="h-20 flex items-center justify-between">
+
+            <!-- Brand -->
+            <a href="#" class="flex items-center gap-3">
+
+                <div class="w-12 h-12 bg-navy rounded-2xl flex items-center justify-center">
+                    <span class="text-lemon font-extrabold text-2xl">B</span>
+                </div>
+
+                <div>
+                    <div class="text-xl font-extrabold tracking-tight text-navy">
+                        BIGFOOT<span class="text-blue-400">.</span>
+                    </div>
+                    <div class="text-[9px] tracking-[3px] font-bold text-muted">
+                        PROPERTY AGENCY
+                    </div>
+                </div>
+
+            </a>
+
+            <!-- Desktop navigation -->
+            <div class="hidden lg:flex items-center gap-9 text-sm font-semibold">
+
+                <a href="{% url 'home'  %}" class="text-navy">page1</a>
+                <a href="{% url 'home2'  %}" class="text-gray-500 hover:text-navy transition">Page2</a>
+                <a href="{% url 'home3'  %}" class="text-gray-500 hover:text-navy transition">Page3</a>
+                <!-- <a href="#about" class="text-gray-500 hover:text-navy transition">About us</a>
+                <a href="#services" class="text-gray-500 hover:text-navy transition">Our services</a>
+                <a href="#contact" class="text-gray-500 hover:text-navy transition">Contact</a> -->
+
+            </div>
+
+            <!-- Contact -->
+            <div class="hidden lg:flex items-center gap-5">
+
+                <a href="tel:+2348012345678" class="text-sm font-bold text-navy">
+                    +234 801 234 5678
+                </a>
+
+                <a href="#contact"
+                   class="bg-lemon text-navy px-6 py-3.5 rounded-xl font-bold text-sm hover:bg-lime-300 transition">
+                    Let's talk <span class="ml-2">↗</span>
+                </a>
+
+            </div>
+
+            <!-- Mobile button -->
+            <button id="menuButton"
+                    class="lg:hidden w-11 h-11 rounded-xl bg-powder text-navy text-2xl"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+        </div>
+
+        <!-- Mobile navigation -->
+        <div id="mobileMenu" class="mobile-menu flex-col gap-5 pb-6 text-sm font-semibold">
+
+            <a href="#" class="text-navy">Home</a>
+            <a href="#properties" class="text-gray-600">Properties</a>
+            <a href="#about" class="text-gray-600">About us</a>
+            <a href="#services" class="text-gray-600">Our services</a>
+            <a href="#contact" class="text-gray-600">Contact</a>
+
+            <a href="#contact" class="bg-lemon text-navy text-center py-3 rounded-xl">
+                Let's talk
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+<section class="hero-bg relative min-h-[650px] lg:min-h-[720px] flex items-center">
+
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-5 lg:px-8 py-24">
+
+        <div class="max-w-3xl">
+
+            <div class="inline-flex items-center gap-2 border border-white/30 bg-white/10 backdrop-blur-md text-white px-4 py-2 rounded-full text-xs font-bold tracking-wide mb-8">
+
+                <span class="w-2 h-2 rounded-full bg-lemon"></span>
+                YOUR PROPERTY JOURNEY STARTS HERE
+
+            </div>
+
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white leading-[1.08] tracking-tight">
+
+                More than a property.
+                <span class="text-lemon">A place to belong.</span>
+
+            </h1>
+
+            <p class="text-blue-50 text-lg lg:text-xl leading-8 mt-7 max-w-xl">
+
+                Discover beautiful homes, valuable land and exceptional
+                property opportunities. Find the right space for your
+                future with BigFoot Property Agency.
+
+            </p>
+
+            <div class="flex flex-wrap gap-4 mt-10">
+
+                <a href="#properties"
+                   class="bg-lemon text-navy px-8 py-4 rounded-xl font-extrabold hover:bg-lime-300 transition">
+
+                    Explore properties <span class="ml-2">↗</span>
+
+                </a>
+
+                <a href="#about"
+                   class="border border-white/50 bg-white/10 backdrop-blur text-white px-8 py-4 rounded-xl font-bold hover:bg-white hover:text-navy transition">
+
+                    Discover BigFoot
+
+                </a>
+
+            </div>
+
+            <div class="flex flex-wrap gap-8 mt-14 text-white">
+
+                <div>
+                    <p class="text-3xl font-extrabold">Homes</p>
+                    <p class="text-sm text-blue-100 mt-1">For every lifestyle</p>
+                </div>
+
+                <div class="w-px bg-white/30"></div>
+
+                <div>
+                    <p class="text-3xl font-extrabold">Land</p>
+                    <p class="text-sm text-blue-100 mt-1">For your future</p>
+                </div>
+
+                <div class="w-px bg-white/30"></div>
+
+                <div>
+                    <p class="text-3xl font-extrabold">Trust</p>
+                    <p class="text-sm text-blue-100 mt-1">At every step</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="absolute bottom-8 right-8 hidden lg:flex items-center gap-3 text-white text-xs tracking-widest">
+        SCROLL TO EXPLORE
+        <span class="w-10 h-px bg-lemon"></span>
+    </div>
+
+</section>
+
+
+<!-- SEARCH BAR -->
+<section class="relative z-20 -mt-12 px-5">
+
+    <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 lg:p-8">
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-6">
+
+            <div>
+                <p class="text-xs font-extrabold text-blue-500 tracking-widest uppercase">
+                    Property finder
+                </p>
+
+                <h2 class="text-2xl font-extrabold text-navy mt-1">
+                    What are you looking for?
+                </h2>
+            </div>
+
+            <p class="text-sm text-muted">
+                Start your search and find your next property.
+            </p>
+
+        </div>
+
+        <form id="searchForm" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <div>
+                <label for="locationSearch" class="block text-xs font-bold text-gray-500 mb-2">
+                    LOCATION
+                </label>
+
+                <input id="locationSearch"
+                       type="text"
+                       placeholder="City or neighbourhood"
+                       class="w-full bg-surface border border-gray-100 rounded-xl px-4 py-4 outline-none focus:ring-2 focus:ring-lemon">
+            </div>
+
+            <div>
+                <label for="typeSearch" class="block text-xs font-bold text-gray-500 mb-2">
+                    PROPERTY TYPE
+                </label>
+
+                <select id="typeSearch"
+                        class="w-full bg-surface border border-gray-100 rounded-xl px-4 py-4 outline-none focus:ring-2 focus:ring-lemon">
+
+                    <option value="">All property types</option>
+                    <option value="house">Houses</option>
+                    <option value="land">Land</option>
+                    <option value="apartment">Apartments</option>
+
+                </select>
+            </div>
+
+            <div>
+                <label for="budgetSearch" class="block text-xs font-bold text-gray-500 mb-2">
+                    MAXIMUM BUDGET
+                </label>
+
+                <select id="budgetSearch"
+                        class="w-full bg-surface border border-gray-100 rounded-xl px-4 py-4 outline-none focus:ring-2 focus:ring-lemon">
+
+                    <option value="">Any budget</option>
+                    <option value="10000000">₦10 million</option>
+                    <option value="25000000">₦25 million</option>
+                    <option value="50000000">₦50 million</option>
+                    <option value="100000000">₦100 million</option>
+                    <option value="200000000">₦200 million</option>
+
+                </select>
+            </div>
+
+            <div class="flex items-end">
+
+                <button type="submit"
+                        class="w-full bg-navy text-white rounded-xl py-4 font-bold hover:bg-blue-900 transition">
+
+                    <span class="mr-2">⌕</span> Search properties
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- PROPERTY CATEGORIES -->
+<section class="pt-24 pb-12 px-5">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center mb-10">
+
+            <p class="text-xs font-extrabold uppercase tracking-widest text-blue-500">
+                Explore opportunities
+            </p>
+
+            <h2 class="text-3xl lg:text-4xl font-extrabold text-navy mt-3">
+                Find the right kind of property
+            </h2>
+
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+            <a href="#properties" data-category="house"
+               class="category-card group bg-powder rounded-2xl p-6 lg:p-8 hover:bg-navy transition">
+
+                <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-3xl mb-5">
+                    🏡
+                </div>
+
+                <h3 class="font-extrabold text-navy group-hover:text-white text-lg">
+                    Houses
+                </h3>
+
+                <p class="text-sm text-muted group-hover:text-blue-100 mt-2">
+                    Find your dream home
+                </p>
+
+            </a>
+
+            <a href="#properties" data-category="land"
+               class="category-card group bg-[#F4F7E9] rounded-2xl p-6 lg:p-8 hover:bg-navy transition">
+
+                <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-3xl mb-5">
+                    🌳
+                </div>
+
+                <h3 class="font-extrabold text-navy group-hover:text-white text-lg">
+                    Land
+                </h3>
+
+                <p class="text-sm text-muted group-hover:text-blue-100 mt-2">
+                    Invest in tomorrow
+                </p>
+
+            </a>
+
+            <a href="#properties" data-category="apartment"
+               class="category-card group bg-[#F0F5FA] rounded-2xl p-6 lg:p-8 hover:bg-navy transition">
+
+                <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-3xl mb-5">
+                    🏢
+                </div>
+
+                <h3 class="font-extrabold text-navy group-hover:text-white text-lg">
+                    Apartments
+                </h3>
+
+                <p class="text-sm text-muted group-hover:text-blue-100 mt-2">
+                    Modern city living
+                </p>
+
+            </a>
+
+            <a href="#properties" data-category="all"
+               class="category-card group bg-[#F3F0FA] rounded-2xl p-6 lg:p-8 hover:bg-navy transition">
+
+                <div class="w-14 h-14 rounded-2xl bg-white flex items-center justify-center text-3xl mb-5">
+                    ✨
+                </div>
+
+                <h3 class="font-extrabold text-navy group-hover:text-white text-lg">
+                    All listings
+                </h3>
+
+                <p class="text-sm text-muted group-hover:text-blue-100 mt-2">
+                    Explore everything
+                </p>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROPERTY LISTINGS -->
+<section id="properties" class="py-20 px-5 bg-surface">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+
+            <div>
+
+                <p class="text-xs font-extrabold uppercase tracking-widest text-blue-500">
+                    Our property collection
+                </p>
+
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-navy mt-3">
+                    Properties worth exploring.
+                </h2>
+
+                <p class="text-muted mt-4 max-w-xl">
+                    Discover carefully selected properties with the
+                    potential to become your next home or investment.
+                </p>
+
+            </div>
+
+            <a href="#contact"
+               class="text-navy font-bold border-b-2 border-lemon pb-2">
+                Need help finding a property? ↗
+            </a>
+
+        </div>
+
+
+        <!-- Category filters -->
+        <div class="flex flex-wrap gap-3 mb-9">
+
+            <button class="category-button active border border-gray-200 px-6 py-3 rounded-full text-sm font-bold transition"
+                    data-filter="all">
+                All properties
+            </button>
+
+            <button class="category-button border border-gray-200 bg-white px-6 py-3 rounded-full text-sm font-bold transition"
+                    data-filter="house">
+                Houses
+            </button>
+
+            <button class="category-button border border-gray-200 bg-white px-6 py-3 rounded-full text-sm font-bold transition"
+                    data-filter="land">
+                Land
+            </button>
+
+            <button class="category-button border border-gray-200 bg-white px-6 py-3 rounded-full text-sm font-bold transition"
+                    data-filter="apartment">
+                Apartments
+            </button>
+
+        </div>
+
+
+        <!-- Cards -->
+        <div id="propertyGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+
+            <!-- PROPERTY 1 -->
+            <article class="property-card bg-white rounded-2xl overflow-hidden shadow-sm"
+                     data-type="house"
+                     data-location="abuja maitama"
+                     data-price="185000000">
+
+                <div class="relative h-72 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85"
+                         alt="Luxury modern family house"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+
+                    <span class="absolute top-5 left-5 bg-lemon text-navy text-xs font-extrabold px-4 py-2 rounded-full">
+                        FEATURED
+                    </span>
+
+                    <button class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/90 text-navy text-xl">
+                        ♡
+                    </button>
+
+                    <span class="absolute bottom-5 left-5 bg-white/95 text-navy text-xs font-bold px-4 py-2 rounded-lg">
+                        FOR SALE
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest text-blue-500 font-bold">Detached house</span>
+                        <span class="text-xs text-muted">Abuja</span>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-navy mt-3">
+                        Luxury Contemporary Residence
+                    </h3>
+
+                    <p class="text-sm text-muted mt-2">📍 Maitama, Abuja</p>
+
+                    <div class="flex items-center gap-4 text-xs text-gray-500 mt-5">
+                        <span>🛏 5 Beds</span>
+                        <span>🛁 5 Baths</span>
+                        <span>🚗 3 Parking</span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-xs text-muted">Asking price</p>
+                            <p class="text-xl font-extrabold text-navy">₦185,000,000</p>
+                        </div>
+
+                        <a href="#contact" class="bg-powder text-navy px-5 py-3 rounded-xl text-sm font-bold hover:bg-lemon transition">
+                            View details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROPERTY 2 -->
+            <article class="property-card bg-white rounded-2xl overflow-hidden shadow-sm"
+                     data-type="land"
+                     data-location="abuja lokogoma"
+                     data-price="35000000">
+
+                <div class="relative h-72 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=85"
+                         alt="Open green residential land"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+
+                    <span class="absolute top-5 left-5 bg-lemon text-navy text-xs font-extrabold px-4 py-2 rounded-full">
+                        INVESTMENT PICK
+                    </span>
+
+                    <span class="absolute bottom-5 left-5 bg-white/95 text-navy text-xs font-bold px-4 py-2 rounded-lg">
+                        FOR SALE
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest text-blue-500 font-bold">Residential land</span>
+                        <span class="text-xs text-muted">Abuja</span>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-navy mt-3">
+                        Premium Residential Plot
+                    </h3>
+
+                    <p class="text-sm text-muted mt-2">📍 Lokogoma, Abuja</p>
+
+                    <div class="flex items-center gap-4 text-xs text-gray-500 mt-5">
+                        <span>📐 500 sqm</span>
+                        <span>📄 Documentation available</span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-xs text-muted">Asking price</p>
+                            <p class="text-xl font-extrabold text-navy">₦35,000,000</p>
+                        </div>
+
+                        <a href="#contact" class="bg-powder text-navy px-5 py-3 rounded-xl text-sm font-bold hover:bg-lemon transition">
+                            View details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROPERTY 3 -->
+            <article class="property-card bg-white rounded-2xl overflow-hidden shadow-sm"
+                     data-type="apartment"
+                     data-location="abuja wuse"
+                     data-price="75000000">
+
+                <div class="relative h-72 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85"
+                         alt="Modern apartment interior"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+
+                    <span class="absolute top-5 left-5 bg-white text-navy text-xs font-extrabold px-4 py-2 rounded-full">
+                        MODERN LIVING
+                    </span>
+
+                    <span class="absolute bottom-5 left-5 bg-white/95 text-navy text-xs font-bold px-4 py-2 rounded-lg">
+                        FOR SALE
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest text-blue-500 font-bold">Apartment</span>
+                        <span class="text-xs text-muted">Abuja</span>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-navy mt-3">
+                        Elegant Modern Apartment
+                    </h3>
+
+                    <p class="text-sm text-muted mt-2">📍 Wuse 2, Abuja</p>
+
+                    <div class="flex items-center gap-4 text-xs text-gray-500 mt-5">
+                        <span>🛏 3 Beds</span>
+                        <span>🛁 3 Baths</span>
+                        <span>🚗 Parking</span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-xs text-muted">Asking price</p>
+                            <p class="text-xl font-extrabold text-navy">₦75,000,000</p>
+                        </div>
+
+                        <a href="#contact" class="bg-powder text-navy px-5 py-3 rounded-xl text-sm font-bold hover:bg-lemon transition">
+                            View details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROPERTY 4 -->
+            <article class="property-card bg-white rounded-2xl overflow-hidden shadow-sm"
+                     data-type="house"
+                     data-location="lagos lekki"
+                     data-price="250000000">
+
+                <div class="relative h-72 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85"
+                         alt="Contemporary luxury house"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+
+                    <span class="absolute top-5 left-5 bg-lemon text-navy text-xs font-extrabold px-4 py-2 rounded-full">
+                        PREMIUM
+                    </span>
+
+                    <span class="absolute bottom-5 left-5 bg-white/95 text-navy text-xs font-bold px-4 py-2 rounded-lg">
+                        FOR SALE
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest text-blue-500 font-bold">Detached duplex</span>
+                        <span class="text-xs text-muted">Lagos</span>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-navy mt-3">
+                        Contemporary Luxury Duplex
+                    </h3>
+
+                    <p class="text-sm text-muted mt-2">📍 Lekki Phase 1, Lagos</p>
+
+                    <div class="flex items-center gap-4 text-xs text-gray-500 mt-5">
+                        <span>🛏 5 Beds</span>
+                        <span>🛁 6 Baths</span>
+                        <span>🏊 Pool</span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-xs text-muted">Asking price</p>
+                            <p class="text-xl font-extrabold text-navy">₦250,000,000</p>
+                        </div>
+
+                        <a href="#contact" class="bg-powder text-navy px-5 py-3 rounded-xl text-sm font-bold hover:bg-lemon transition">
+                            View details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROPERTY 5 -->
+            <article class="property-card bg-white rounded-2xl overflow-hidden shadow-sm"
+                     data-type="land"
+                     data-location="abuja katampe"
+                     data-price="55000000">
+
+                <div class="relative h-72 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85"
+                         alt="Open land with scenic surroundings"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+
+                    <span class="absolute top-5 left-5 bg-lemon text-navy text-xs font-extrabold px-4 py-2 rounded-full">
+                        GREAT LOCATION
+                    </span>
+
+                    <span class="absolute bottom-5 left-5 bg-white/95 text-navy text-xs font-bold px-4 py-2 rounded-lg">
+                        FOR SALE
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest text-blue-500 font-bold">Residential land</span>
+                        <span class="text-xs text-muted">Abuja</span>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-navy mt-3">
+                        Exclusive Estate Plot
+                    </h3>
+
+                    <p class="text-sm text-muted mt-2">📍 Katampe Extension, Abuja</p>
+
+                    <div class="flex items-center gap-4 text-xs text-gray-500 mt-5">
+                        <span>📐 600 sqm</span>
+                        <span>📄 Documentation available</span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-xs text-muted">Asking price</p>
+                            <p class="text-xl font-extrabold text-navy">₦55,000,000</p>
+                        </div>
+
+                        <a href="#contact" class="bg-powder text-navy px-5 py-3 rounded-xl text-sm font-bold hover:bg-lemon transition">
+                            View details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROPERTY 6 -->
+            <article class="property-card bg-white rounded-2xl overflow-hidden shadow-sm"
+                     data-type="apartment"
+                     data-location="lagos victoria island"
+                     data-price="120000000">
+
+                <div class="relative h-72 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1000&q=85"
+                         alt="Luxury apartment living room"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+
+                    <span class="absolute top-5 left-5 bg-lemon text-navy text-xs font-extrabold px-4 py-2 rounded-full">
+                        EXCLUSIVE
+                    </span>
+
+                    <span class="absolute bottom-5 left-5 bg-white/95 text-navy text-xs font-bold px-4 py-2 rounded-lg">
+                        FOR SALE
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest text-blue-500 font-bold">Luxury apartment</span>
+                        <span class="text-xs text-muted">Lagos</span>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-navy mt-3">
+                        Premium City Residence
+                    </h3>
+
+                    <p class="text-sm text-muted mt-2">📍 Victoria Island, Lagos</p>
+
+                    <div class="flex items-center gap-4 text-xs text-gray-500 mt-5">
+                        <span>🛏 3 Beds</span>
+                        <span>🛁 3 Baths</span>
+                        <span>🏙 City view</span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-xs text-muted">Asking price</p>
+                            <p class="text-xl font-extrabold text-navy">₦120,000,000</p>
+                        </div>
+
+                        <a href="#contact" class="bg-powder text-navy px-5 py-3 rounded-xl text-sm font-bold hover:bg-lemon transition">
+                            View details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROPERTY 7 -->
+            <article class="property-card bg-white rounded-2xl overflow-hidden shadow-sm"
+                     data-type="house"
+                     data-location="abuja gwarinpa"
+                     data-price="95000000">
+
+                <div class="relative h-72 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+                         alt="Modern family home exterior"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+
+                    <span class="absolute top-5 left-5 bg-lemon text-navy text-xs font-extrabold px-4 py-2 rounded-full">
+                        FAMILY HOME
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest text-blue-500 font-bold">Semi-detached duplex</span>
+                        <span class="text-xs text-muted">Abuja</span>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-navy mt-3">
+                        Modern Family Duplex
+                    </h3>
+
+                    <p class="text-sm text-muted mt-2">📍 Gwarinpa, Abuja</p>
+
+                    <div class="flex items-center gap-4 text-xs text-gray-500 mt-5">
+                        <span>🛏 4 Beds</span>
+                        <span>🛁 4 Baths</span>
+                        <span>🚗 Parking</span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-xs text-muted">Asking price</p>
+                            <p class="text-xl font-extrabold text-navy">₦95,000,000</p>
+                        </div>
+
+                        <a href="#contact" class="bg-powder text-navy px-5 py-3 rounded-xl text-sm font-bold hover:bg-lemon transition">
+                            View details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROPERTY 8 -->
+            <article class="property-card bg-white rounded-2xl overflow-hidden shadow-sm"
+                     data-type="land"
+                     data-location="lagos ibeju lekki"
+                     data-price="18000000">
+
+                <div class="relative h-72 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85"
+                         alt="Green open land"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+
+                    <span class="absolute top-5 left-5 bg-lemon text-navy text-xs font-extrabold px-4 py-2 rounded-full">
+                        INVESTMENT
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest text-blue-500 font-bold">Residential land</span>
+                        <span class="text-xs text-muted">Lagos</span>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-navy mt-3">
+                        Growth Corridor Plot
+                    </h3>
+
+                    <p class="text-sm text-muted mt-2">📍 Ibeju-Lekki, Lagos</p>
+
+                    <div class="flex items-center gap-4 text-xs text-gray-500 mt-5">
+                        <span>📐 500 sqm</span>
+                        <span>📄 Verify title</span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-xs text-muted">Asking price</p>
+                            <p class="text-xl font-extrabold text-navy">₦18,000,000</p>
+                        </div>
+
+                        <a href="#contact" class="bg-powder text-navy px-5 py-3 rounded-xl text-sm font-bold hover:bg-lemon transition">
+                            View details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- PROPERTY 9 -->
+            <article class="property-card bg-white rounded-2xl overflow-hidden shadow-sm"
+                     data-type="house"
+                     data-location="abuja asokoro"
+                     data-price="320000000">
+
+                <div class="relative h-72 overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1000&q=85"
+                         alt="Contemporary luxury residence"
+                         loading="lazy"
+                         class="w-full h-full object-cover">
+
+                    <span class="absolute top-5 left-5 bg-lemon text-navy text-xs font-extrabold px-4 py-2 rounded-full">
+                        LUXURY
+                    </span>
+
+                </div>
+
+                <div class="p-6">
+
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs uppercase tracking-widest text-blue-500 font-bold">Luxury residence</span>
+                        <span class="text-xs text-muted">Abuja</span>
+                    </div>
+
+                    <h3 class="text-xl font-extrabold text-navy mt-3">
+                        Signature Luxury Residence
+                    </h3>
+
+                    <p class="text-sm text-muted mt-2">📍 Asokoro, Abuja</p>
+
+                    <div class="flex items-center gap-4 text-xs text-gray-500 mt-5">
+                        <span>🛏 6 Beds</span>
+                        <span>🛁 7 Baths</span>
+                        <span>🏊 Pool</span>
+                    </div>
+
+                    <div class="border-t border-gray-100 mt-5 pt-5 flex justify-between items-center">
+
+                        <div>
+                            <p class="text-xs text-muted">Asking price</p>
+                            <p class="text-xl font-extrabold text-navy">₦320,000,000</p>
+                        </div>
+
+                        <a href="#contact" class="bg-powder text-navy px-5 py-3 rounded-xl text-sm font-bold hover:bg-lemon transition">
+                            View details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <!-- No results -->
+        <div id="noResults" class="no-results text-center bg-white rounded-2xl p-12 mt-8">
+
+            <div class="text-5xl mb-4">🏡</div>
+
+            <h3 class="text-2xl font-extrabold text-navy">
+                No matching properties found
+            </h3>
+
+            <p class="text-muted mt-3">
+                Try changing your search filters.
+            </p>
+
+            <button id="resetSearch" class="mt-6 bg-lemon text-navy font-bold px-6 py-3 rounded-xl">
+                Clear filters
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section id="about" class="py-24 px-5">
+
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+        <div class="relative">
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=800&q=85"
+                     alt="Beautiful property interior"
+                     loading="lazy"
+                     class="rounded-2xl h-64 lg:h-80 w-full object-cover mt-12">
+
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=85"
+                     alt="Contemporary house"
+                     loading="lazy"
+                     class="rounded-2xl h-64 lg:h-80 w-full object-cover">
+
+            </div>
+
+            <div class="absolute bottom-5 left-5 bg-lemon p-6 rounded-2xl shadow-lg max-w-[210px]">
+
+                <p class="text-3xl font-extrabold text-navy">BIG</p>
+
+                <p class="text-sm font-bold text-navy mt-1">
+                    On possibilities.
+                    Focused on you.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div>
+
+            <p class="text-xs font-extrabold uppercase tracking-widest text-blue-500">
+                About BigFoot Property Agency
+            </p>
+
+            <h2 class="text-4xl lg:text-5xl font-extrabold text-navy leading-tight mt-4">
+                Helping you make smarter property decisions.
+            </h2>
+
+            <p class="text-muted leading-8 mt-7">
+                At BigFoot Property Agency, we believe finding the right
+                property should be an exciting and rewarding experience.
+                We connect people with property opportunities that support
+                their dreams, lifestyles and investment goals.
+            </p>
+
+            <p class="text-muted leading-8 mt-4">
+                Whether you are searching for a family home, residential
+                land or an investment opportunity, we are here to guide
+                you through the journey.
+            </p>
+
+            <div class="grid grid-cols-2 gap-6 mt-9">
+
+                <div class="border-l-4 border-lemon pl-4">
+                    <h3 class="font-extrabold text-navy text-lg">Client First</h3>
+                    <p class="text-sm text-muted mt-1">Your needs matter.</p>
+                </div>
+
+                <div class="border-l-4 border-lemon pl-4">
+                    <h3 class="font-extrabold text-navy text-lg">Quality Focus</h3>
+                    <p class="text-sm text-muted mt-1">Opportunities that count.</p>
+                </div>
+
+            </div>
+
+            <a href="#contact"
+               class="inline-flex items-center gap-3 bg-navy text-white px-8 py-4 rounded-xl font-bold mt-10 hover:bg-blue-900 transition">
+
+                Get to know us <span class="text-lemon">↗</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section id="services" class="py-24 px-5 bg-powder">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="text-center max-w-2xl mx-auto mb-16">
+
+            <p class="text-xs uppercase tracking-widest font-extrabold text-blue-500">
+                The BigFoot difference
+            </p>
+
+            <h2 class="text-4xl lg:text-5xl font-extrabold text-navy mt-4">
+                A better way to find property.
+            </h2>
+
+            <p class="text-muted mt-5 leading-7">
+                We bring clarity, care and commitment to every
+                property search and investment decision.
+            </p>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-3 gap-7">
+
+            <div class="bg-white rounded-2xl p-9">
+
+                <div class="w-16 h-16 rounded-2xl bg-lemon flex items-center justify-center text-3xl mb-7">
+                    🛡️
+                </div>
+
+                <h3 class="text-xl font-extrabold text-navy">
+                    Confidence and guidance
+                </h3>
+
+                <p class="text-muted leading-7 mt-4">
+                    We help you navigate your property search and
+                    understand the important considerations before
+                    making a decision.
+                </p>
+
+            </div>
+
+
+            <div class="bg-white rounded-2xl p-9">
+
+                <div class="w-16 h-16 rounded-2xl bg-lemon flex items-center justify-center text-3xl mb-7">
+                    🏠
+                </div>
+
+                <h3 class="text-xl font-extrabold text-navy">
+                    Diverse opportunities
+                </h3>
+
+                <p class="text-muted leading-7 mt-4">
+                    Explore a range of properties, from residential
+                    homes and apartments to land and investment options.
+                </p>
+
+            </div>
+
+
+            <div class="bg-white rounded-2xl p-9">
+
+                <div class="w-16 h-16 rounded-2xl bg-lemon flex items-center justify-center text-3xl mb-7">
+                    🤝
+                </div>
+
+                <h3 class="text-xl font-extrabold text-navy">
+                    Personal attention
+                </h3>
+
+                <p class="text-muted leading-7 mt-4">
+                    We listen to your needs and help you explore
+                    property options that fit your objectives.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="py-24 px-5">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="relative overflow-hidden bg-navy rounded-[2rem] p-9 lg:p-16">
+
+            <div class="absolute -right-20 -top-32 w-96 h-96 rounded-full bg-lemon opacity-10"></div>
+            <div class="absolute -left-20 -bottom-32 w-96 h-96 rounded-full bg-blue-300 opacity-10"></div>
+
+            <div class="relative z-10 grid lg:grid-cols-2 gap-10 items-center">
+
+                <div>
+
+                    <span class="text-lemon text-xs font-extrabold tracking-widest uppercase">
+                        YOUR NEXT MOVE STARTS HERE
+                    </span>
+
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-white leading-tight mt-5">
+                        Let's find a place for your next chapter.
+                    </h2>
+
+                    <p class="text-blue-100 mt-6 leading-8 max-w-xl">
+                        Tell us what you are looking for. Our team is
+                        ready to help you explore available properties
+                        and opportunities.
+                    </p>
+
+                </div>
+
+                <div class="flex flex-col sm:flex-row lg:justify-end gap-4">
+
+                    <a href="https://wa.me/2348012345678"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="bg-lemon text-navy font-extrabold px-8 py-4 rounded-xl text-center hover:bg-lime-300 transition">
+
+                        Chat on WhatsApp ↗
+
+                    </a>
+
+                    <a href="mailto:info@bigfootproperty.com"
+                       class="border border-white/40 text-white font-bold px-8 py-4 rounded-xl text-center hover:bg-white/10 transition">
+
+                        Send an email
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer id="contact" class="bg-[#102D43] text-white pt-16 pb-8">
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 pb-14">
+
+            <div>
+
+                <div class="flex items-center gap-3 mb-6">
+
+                    <div class="w-12 h-12 bg-lemon rounded-xl flex items-center justify-center">
+                        <span class="text-navy text-2xl font-extrabold">B</span>
+                    </div>
+
+                    <div>
+                        <h3 class="font-extrabold text-xl">BIGFOOT.</h3>
+                        <p class="text-[9px] tracking-[3px] text-blue-200">PROPERTY AGENCY</p>
+                    </div>
+
+                </div>
+
+                <p class="text-blue-100 text-sm leading-7 max-w-xs">
+                    Discover exceptional properties and make
+                    confident real estate decisions with BigFoot.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3 class="font-bold text-lg mb-6">Explore</h3>
+
+                <ul class="space-y-4 text-sm text-blue-100">
+
+                    <li><a href="#" class="hover:text-lemon">Home</a></li>
+                    <li><a href="#properties" class="hover:text-lemon">Properties</a></li>
+                    <li><a href="#about" class="hover:text-lemon">About us</a></li>
+                    <li><a href="#services" class="hover:text-lemon">Our services</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h3 class="font-bold text-lg mb-6">Property types</h3>
+
+                <ul class="space-y-4 text-sm text-blue-100">
+
+                    <li><a href="#properties" class="hover:text-lemon">Houses for sale</a></li>
+                    <li><a href="#properties" class="hover:text-lemon">Land for sale</a></li>
+                    <li><a href="#properties" class="hover:text-lemon">Apartments</a></li>
+                    <li><a href="#properties" class="hover:text-lemon">Investment properties</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <div>
+
+                <h3 class="font-bold text-lg mb-6">Contact us</h3>
+
+                <ul class="space-y-4 text-sm text-blue-100">
+
+                    <li>📍 Nigeria</li>
+
+                    <li>
+                        <a href="tel:+2348012345678" class="hover:text-lemon">
+                            +234 801 234 5678
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="mailto:info@bigfootproperty.com" class="hover:text-lemon">
+                            info@bigfootproperty.com
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://wa.me/2348012345678" target="_blank" rel="noopener noreferrer" class="hover:text-lemon">
+                            WhatsApp
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between gap-4 text-sm text-blue-200">
+
+            <p>
+                © <span id="year"></span> BigFoot Property Agency. All rights reserved.
+            </p>
+
+            <p>
+                Designed to help you find your place.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // Mobile navigation
+    const menuButton = document.getElementById('menuButton');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuButton.addEventListener('click', function () {
+
+        mobileMenu.classList.toggle('show');
+
+        const isOpen = mobileMenu.classList.contains('show');
+
+        menuButton.setAttribute('aria-expanded', isOpen);
+        menuButton.innerHTML = isOpen ? '&times;' : '☰';
+
+    });
+
+    // Close mobile navigation after selecting a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('show');
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.innerHTML = '☰';
+        });
+    });
+
+    // Copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+
+    // Property filtering
+    const cards = document.querySelectorAll('.property-card');
+    const filterButtons = document.querySelectorAll('.category-button');
+
+    const locationInput = document.getElementById('locationSearch');
+    const typeInput = document.getElementById('typeSearch');
+    const budgetInput = document.getElementById('budgetSearch');
+
+    const noResults = document.getElementById('noResults');
+
+    let activeCategory = 'all';
+
+    function filterProperties() {
+
+        const location = locationInput.value.toLowerCase().trim();
+        const selectedType = typeInput.value;
+        const maxBudget = budgetInput.value
+            ? Number(budgetInput.value)
+            : Infinity;
+
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+
+            const cardType = card.dataset.type;
+            const cardLocation = card.dataset.location;
+            const cardPrice = Number(card.dataset.price);
+
+            const matchesCategory =
+                activeCategory === 'all' || cardType === activeCategory;
+
+            const matchesType =
+                !selectedType || cardType === selectedType;
+
+            const matchesLocation =
+                !location || cardLocation.includes(location);
+
+            const matchesBudget =
+                cardPrice <= maxBudget;
+
+            const isVisible =
+                matchesCategory &&
+                matchesType &&
+                matchesLocation &&
+                matchesBudget;
+
+            card.style.display = isVisible ? '' : 'none';
+
+            if (isVisible) {
+                visibleCount++;
+            }
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? 'block' : 'none';
+
+    }
+
+    // Category filter buttons
+    filterButtons.forEach(button => {
+
+        button.addEventListener('click', () => {
+
+            activeCategory = button.dataset.filter;
+
+            filterButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            button.classList.add('active');
+
+            filterProperties();
+
+        });
+
+    });
+
+    // Search form
+    document.getElementById('searchForm').addEventListener('submit', event => {
+
+        event.preventDefault();
+
+        activeCategory = 'all';
+
+        filterButtons.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.filter === 'all');
+        });
+
+        filterProperties();
+
+        document.getElementById('properties').scrollIntoView({
+            behavior: 'smooth'
+        });
+
+    });
+
+    // Reset filters
+    document.getElementById('resetSearch').addEventListener('click', () => {
+
+        locationInput.value = '';
+        typeInput.value = '';
+        budgetInput.value = '';
+
+        activeCategory = 'all';
+
+        filterButtons.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.filter === 'all');
+        });
+
+        filterProperties();
+
+    });
+
+    // Search as user types
+    locationInput.addEventListener('input', filterProperties);
+    typeInput.addEventListener('change', filterProperties);
+    budgetInput.addEventListener('change', filterProperties);
+
+    // Property category cards
+    document.querySelectorAll('.category-card').forEach(card => {
+
+        card.addEventListener('click', () => {
+
+            activeCategory = card.dataset.category;
+
+            filterButtons.forEach(btn => {
+                btn.classList.toggle(
+                    'active',
+                    btn.dataset.filter === activeCategory
+                );
+            });
+
+            typeInput.value = '';
+            locationInput.value = '';
+            budgetInput.value = '';
+
+            filterProperties();
+
+        });
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Find quality land, homes and investment properties with BigFoot Property Agency."
+    />
+    <title>
+      {% block title %}BigFoot Property Agency | Find a place to call yours{%endblock %}
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{% static 'css/site.css' %}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="{% url 'home' %}"
+          ><span class="brand-mark">B</span
+          ><span>BIGFOOT <small>PROPERTY AGENCY</small></span></a
+        >
+        <button
+          class="menu-toggle"
+          aria-label="Toggle menu"
+          onclick="
+            document.querySelector('.nav-links').classList.toggle('open')
+          "
+        >
+          ☰
+        </button>
+        <nav class="nav-links">
+          <a href="#">Home</a
+          ><a href="#">Properties</a
+          ><a href="#">About us</a
+          ><a href="#">Contact</a
+          ><a class="nav-cta" href="#"
+            >Explore properties <span>↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main>
+      {% if messages %}
+      <div class="container messages">
+        {% for message in messages %}
+        <p class="message">{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}{% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div>
+          <a class="brand brand-light" href="{% url 'home' %}"
+            ><span class="brand-mark">B</span
+            ><span>BIGFOOT <small>PROPERTY AGENCY</small></span></a
+          >
+          <p>
+            Helping you find the right place, the right opportunity, and the
+            right investment.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="#">Properties for sale</a
+          ><a href="#">About us</a
+          ><a href="#">Contact</a>
+        </div>
+        <div>
+          <h4>Get in touch</h4>
+          <p>Speak with our property team about your next move.</p>
+          <a href="https://wa.me/2348012345678" target="_blank" rel="noopener"
+            >WhatsApp: +234 801 234 5678</a
+          ><a href="mailto:hello@bigfootproperty.example"
+            >hello@bigfootproperty.example</a
+          >
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        © {% now "Y" %} BigFoot Property Agency. All rights reserved.
+        <span>Property with confidence.</span>
+      </div>
+    </footer>
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/2348012345678?text=Hello%20BigFoot%20Property%20Agency%2C%20I%27m%20interested%20in%20your%20properties."
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat on WhatsApp"
+      >☏</a
+    >
+  </body>
+</html>
