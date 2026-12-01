@@ -1,579 +1,1418 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ignitia Strategies | Premium Cars & Global Shipping</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ignitia Strategies | Curated Luxury Automobiles & Global Direct Importation</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Luxury Serif) + Plus Jakarta Sans (Modern Crisp UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['DM Sans', 'sans-serif'],
-                        display: ['Manrope', 'sans-serif']
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
                     },
                     colors: {
-                        navy: '#101C2C',
-                        gold: '#C99A52',
-                        cream: '#F7F7F5'
+                        obsidian: {
+                            950: '#07080A',
+                            900: '#0B0D10',
+                            850: '#101318',
+                            800: '#161A21',
+                            700: '#1F242E',
+                        },
+                        champagne: {
+                            300: '#E8D5B5',
+                            400: '#D4B483',
+                            500: '#C59B5F',
+                            600: '#A67E43',
+                        },
+                        platinum: {
+                            100: '#F5F7FA',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                        }
+                    },
+                    backgroundImage: {
+                        'gold-gradient': 'linear-gradient(135deg, #E8D5B5 0%, #C59B5F 55%, #9A723A 100%)',
+                        'obsidian-radial': 'radial-gradient(circle at 75% 25%, rgba(197, 155, 95, 0.08) 0%, rgba(11, 13, 16, 0) 60%)',
+                    },
+                    boxShadow: {
+                        'gold-glow': '0 10px 35px -10px rgba(197, 155, 95, 0.25)',
+                        'card-luxury': '0 20px 50px rgba(0, 0, 0, 0.55)',
                     }
                 }
             }
         }
     </script>
+
+    <style>
+        /* Custom Luxury Scrollbar & Subtle Micro-Interactions */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07080A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #252B36;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C59B5F;
+        }
+
+        /* Custom Range Input for Landed Cost Estimator */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 9999px;
+            background: #1F242E;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #E8D5B5, #C59B5F);
+            border: 2px solid #0B0D10;
+            box-shadow: 0 0 12px rgba(197, 155, 95, 0.6);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        .glass-panel {
+            background: rgba(16, 19, 24, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .gold-border-subtle {
+            border: 1px solid rgba(197, 155, 95, 0.25);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
 </head>
+<body class="bg-obsidian-950 text-platinum-100 font-sans antialiased selection:bg-champagne-500 selection:text-obsidian-950 overflow-x-hidden">
 
-<body class="font-sans text-slate-800 bg-white">
+    <!-- ========================================================= -->
+    <!-- TOAST NOTIFICATION SYSTEM (Replaces alert/confirm)        -->
+    <!-- ========================================================= -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-<!-- NAVBAR -->
-<header class="bg-white sticky top-0 z-50 border-b border-slate-100">
-    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between">
-
-        <a href="#" class="flex items-center gap-3">
-            <div class="w-11 h-11 bg-navy text-gold flex items-center justify-center font-bold text-xl rounded-lg">I</div>
-            <div>
-                <h1 class="font-display font-extrabold text-lg tracking-wide text-navy">IGNITIA</h1>
-                <p class="text-[9px] tracking-[3px] text-slate-500 uppercase">Strategies</p>
-            </div>
-        </a>
-
-        <div class="hidden lg:flex items-center gap-9 text-sm font-semibold">
-            <a href="#" class="text-gold">Home</a>
-            <a href="#inventory" class="hover:text-gold">Our Vehicles</a>
-            <a href="#shipping" class="hover:text-gold">Shipping</a>
-            <a href="#about" class="hover:text-gold">About Us</a>
-            <a href="#contact" class="hover:text-gold">Contact</a>
-        </div>
-
-        <a href="#inventory" class="hidden md:block bg-navy text-white px-6 py-3 rounded-md text-sm font-semibold hover:bg-gold transition">
-            Explore Cars →
-        </a>
-
-        <button id="menuBtn" class="lg:hidden text-navy text-2xl" aria-label="Open navigation menu">☰</button>
-    </nav>
-
-    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t px-6 py-5 space-y-5">
-        <a href="#" class="block">Home</a>
-        <a href="#inventory" class="block">Our Vehicles</a>
-        <a href="#shipping" class="block">Shipping</a>
-        <a href="#about" class="block">About Us</a>
-        <a href="#contact" class="block">Contact</a>
-    </div>
-</header>
-
-
-<!-- HERO -->
-<section class="bg-navy text-white relative overflow-hidden">
-    <div class="absolute inset-0 opacity-20">
-        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85"
-             class="w-full h-full object-cover" alt="Luxury sports car">
-    </div>
-
-    <div class="relative max-w-7xl mx-auto px-5 lg:px-8 py-24 lg:py-36 grid lg:grid-cols-2 gap-12 items-center">
-
-        <div>
-            <span class="text-gold uppercase tracking-[4px] text-xs font-bold">
-                Premium Automobile Solutions
-            </span>
-
-            <h2 class="font-display text-4xl md:text-6xl font-extrabold leading-tight mt-6">
-                Drive Your <br>
-                <span class="text-gold">Dream.</span> We Deliver.
-            </h2>
-
-            <p class="text-slate-300 mt-7 leading-8 max-w-lg">
-                Discover exceptional vehicles from leading global brands.
-                We make premium car ownership simple through trusted sourcing,
-                competitive pricing and reliable international shipping.
-            </p>
-
-            <div class="flex flex-wrap gap-4 mt-9">
-                <a href="#inventory" class="bg-gold text-navy px-7 py-4 rounded-md font-bold hover:bg-white transition">
-                    Explore Our Cars →
+    <!-- ========================================================= -->
+    <!-- 1. STICKY NAVIGATION BAR                                  -->
+    <!-- ========================================================= -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-white/[0.06] bg-obsidian-950/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Emblem & Wordmark -->
+                <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-champagne-300 via-champagne-500 to-champagne-600 p-[1px] shadow-gold-glow transition-transform duration-300 group-hover:scale-105">
+                        <div class="w-full h-full rounded-[11px] bg-obsidian-950 flex items-center justify-center">
+                            <!-- Custom Geometric Crest SVG -->
+                            <svg class="w-5 h-5 text-champagne-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 7V17M8.5 9.5L15.5 14.5M15.5 9.5L8.5 14.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wider text-white uppercase leading-none">
+                            Ignitia <span class="text-champagne-400 font-normal">Strategies</span>
+                        </span>
+                        <span class="text-[10px] tracking-[0.26em] text-platinum-400 uppercase mt-1">
+                            Automotive Concierge & Import
+                        </span>
+                    </div>
                 </a>
 
-                <a href="#contact" class="border border-white/40 px-7 py-4 rounded-md font-semibold hover:bg-white hover:text-navy transition">
-                    Get a Quote
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-9 text-sm font-medium text-platinum-300">
+                    <a href="#inventory" class="hover:text-champagne-400 transition-colors py-2">Inventory</a>
+                    <a href="#bespoke-importation" class="hover:text-champagne-400 transition-colors py-2">Bespoke Importation</a>
+                    <a href="#cost-estimator" class="hover:text-champagne-400 transition-colors py-2">Logistics & Clearing</a>
+                    <a href="#concierge-footer" class="hover:text-champagne-400 transition-colors py-2">Concierge</a>
+                </nav>
+
+                <!-- Primary CTA & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#sourcing-form-section" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-gradient text-obsidian-950 font-semibold text-sm tracking-wide shadow-gold-glow hover:brightness-110 active:scale-[0.98] transition-all">
+                        <span>Request Sourcing</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-obsidian-800 border border-white/10 text-platinum-200 hover:text-champagne-400 transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 bg-obsidian-900/98 backdrop-blur-2xl px-4 pt-4 pb-6 space-y-3">
+            <a href="#inventory" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-platinum-200 hover:bg-obsidian-800 hover:text-champagne-400">Showroom Inventory</a>
+            <a href="#bespoke-importation" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-platinum-200 hover:bg-obsidian-800 hover:text-champagne-400">Bespoke Importation</a>
+            <a href="#cost-estimator" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-platinum-200 hover:bg-obsidian-800 hover:text-champagne-400">Logistics & Duty Estimator</a>
+            <a href="#concierge-footer" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-platinum-200 hover:bg-obsidian-800 hover:text-champagne-400">Private Concierge</a>
+            <div class="pt-2">
+                <a href="#sourcing-form-section" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-gold-gradient text-obsidian-950 font-semibold text-sm">
+                    Request Sourcing
                 </a>
             </div>
+        </div>
+    </header>
 
-            <div class="flex gap-10 mt-14">
-                <div>
-                    <h3 class="text-3xl font-bold">Global</h3>
-                    <p class="text-slate-400 text-xs mt-1">Vehicle Sourcing</p>
-                </div>
-                <div>
-                    <h3 class="text-3xl font-bold">Secure</h3>
-                    <p class="text-slate-400 text-xs mt-1">Shipping Solutions</p>
-                </div>
-                <div>
-                    <h3 class="text-3xl font-bold">Premium</h3>
-                    <p class="text-slate-400 text-xs mt-1">Vehicle Selection</p>
-                </div>
-            </div>
+    <!-- ========================================================= -->
+    <!-- 2. HIGH-IMPACT HERO SECTION                               -->
+    <!-- ========================================================= -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-obsidian-radial">
+        <!-- Ambient Luxury Background Image with Deep Obsidian Vignette -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <img 
+                src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=2000&q=85" 
+                onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/0B0D10/C59B5F?text=Ignitia+Strategies+Showroom';"
+                alt="Luxury Performance Coupe in Dark Studio" 
+                class="w-full h-full object-cover object-center opacity-35 scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-obsidian-950 via-obsidian-950/90 to-obsidian-950/55"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-obsidian-950/80"></div>
         </div>
 
-        <div class="hidden lg:block">
-            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1000&q=85"
-                 alt="Luxury Mercedes Benz"
-                 class="rounded-2xl w-full h-[440px] object-cover shadow-2xl">
-        </div>
-    </div>
-</section>
-
-
-<!-- TRUST STRIP -->
-<section class="bg-cream py-8">
-    <div class="max-w-7xl mx-auto px-5 grid grid-cols-2 md:grid-cols-4 gap-7 text-center">
-        <div>
-            <h3 class="font-bold text-navy">Global Sourcing</h3>
-            <p class="text-xs text-slate-500 mt-1">Vehicles from worldwide markets</p>
-        </div>
-        <div>
-            <h3 class="font-bold text-navy">Quality Selection</h3>
-            <p class="text-xs text-slate-500 mt-1">Carefully selected automobiles</p>
-        </div>
-        <div>
-            <h3 class="font-bold text-navy">Secure Logistics</h3>
-            <p class="text-xs text-slate-500 mt-1">Organised shipping solutions</p>
-        </div>
-        <div>
-            <h3 class="font-bold text-navy">Customer Support</h3>
-            <p class="text-xs text-slate-500 mt-1">Support throughout your purchase</p>
-        </div>
-    </div>
-</section>
-
-
-<!-- INVENTORY -->
-<section id="inventory" class="py-24">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
-
-        <div class="flex flex-col md:flex-row justify-between md:items-end gap-6 mb-12">
-            <div>
-                <span class="text-gold text-xs font-bold tracking-[3px] uppercase">Our Collection</span>
-                <h2 class="font-display text-3xl md:text-4xl font-extrabold text-navy mt-3">
-                    Featured Vehicles
-                </h2>
-                <p class="text-slate-500 mt-3">Explore our selection of premium automobiles.</p>
-            </div>
-            <a href="#contact" class="text-gold font-bold text-sm">Request a Vehicle →</a>
-        </div>
-
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-
-            <!-- CAR 1 -->
-            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
-                <div class="relative overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=900&q=85"
-                         class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
-                         alt="Mercedes Benz luxury vehicle">
-                    <span class="absolute top-4 left-4 bg-navy text-white text-xs px-4 py-2 rounded">Featured</span>
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between text-xs text-slate-400">
-                        <span>2023</span><span>Automatic</span><span>Petrol</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-navy mt-4">Mercedes-Benz E-Class</h3>
-                    <p class="text-sm text-slate-500 mt-2">Elegant design, advanced technology and exceptional comfort.</p>
-                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
-                        <div>
-                            <p class="text-xs text-slate-400">Starting from</p>
-                            <h4 class="text-xl font-extrabold text-navy">$45,000</h4>
-                        </div>
-                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CAR 2 -->
-            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
-                <div class="relative overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85"
-                         class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
-                         alt="Luxury BMW SUV">
-                    <span class="absolute top-4 left-4 bg-gold text-navy text-xs px-4 py-2 rounded font-bold">Popular</span>
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between text-xs text-slate-400">
-                        <span>2022</span><span>Automatic</span><span>Petrol</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-navy mt-4">BMW X5</h3>
-                    <p class="text-sm text-slate-500 mt-2">A powerful luxury SUV with refined styling and performance.</p>
-                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
-                        <div>
-                            <p class="text-xs text-slate-400">Starting from</p>
-                            <h4 class="text-xl font-extrabold text-navy">$52,000</h4>
-                        </div>
-                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CAR 3 -->
-            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
-                <div class="relative overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=900&q=85"
-                         class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
-                         alt="Porsche luxury car">
-                </div>
-                <div class="p-6">
-                    <div class="flex justify-between text-xs text-slate-400">
-                        <span>2023</span><span>Automatic</span><span>Petrol</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-navy mt-4">Porsche 911 Carrera</h3>
-                    <p class="text-sm text-slate-500 mt-2">Iconic sports car engineering with outstanding driving dynamics.</p>
-                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
-                        <div>
-                            <p class="text-xs text-slate-400">Starting from</p>
-                            <h4 class="text-xl font-extrabold text-navy">$98,000</h4>
-                        </div>
-                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CAR 4 -->
-            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
-                <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=900&q=85"
-                     class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
-                     alt="Audi luxury automobile">
-                <div class="p-6">
-                    <div class="flex justify-between text-xs text-slate-400">
-                        <span>2023</span><span>Automatic</span><span>Petrol</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-navy mt-4">Audi Q8</h3>
-                    <p class="text-sm text-slate-500 mt-2">Sophisticated SUV design with advanced driving technology.</p>
-                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
-                        <div>
-                            <p class="text-xs text-slate-400">Starting from</p>
-                            <h4 class="text-xl font-extrabold text-navy">$61,000</h4>
-                        </div>
-                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CAR 5 -->
-            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
-                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=85"
-                     class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
-                     alt="Chevrolet sports car">
-                <div class="p-6">
-                    <div class="flex justify-between text-xs text-slate-400">
-                        <span>2022</span><span>Automatic</span><span>Petrol</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-navy mt-4">Chevrolet Camaro</h3>
-                    <p class="text-sm text-slate-500 mt-2">Bold American muscle with thrilling performance.</p>
-                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
-                        <div>
-                            <p class="text-xs text-slate-400">Starting from</p>
-                            <h4 class="text-xl font-extrabold text-navy">$38,000</h4>
-                        </div>
-                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- CAR 6 -->
-            <div class="border border-slate-100 rounded-xl overflow-hidden group hover:shadow-xl transition">
-                <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=900&q=85"
-                     class="w-full h-60 object-cover group-hover:scale-105 transition duration-500"
-                     alt="Tesla electric car">
-                <div class="p-6">
-                    <div class="flex justify-between text-xs text-slate-400">
-                        <span>2023</span><span>Automatic</span><span>Electric</span>
-                    </div>
-                    <h3 class="font-display text-xl font-bold text-navy mt-4">Tesla Model 3</h3>
-                    <p class="text-sm text-slate-500 mt-2">Modern electric mobility with smart technology and efficiency.</p>
-                    <div class="border-t mt-5 pt-5 flex justify-between items-center">
-                        <div>
-                            <p class="text-xs text-slate-400">Starting from</p>
-                            <h4 class="text-xl font-extrabold text-navy">$32,000</h4>
-                        </div>
-                        <a href="#contact" class="bg-navy text-white text-xs px-5 py-3 rounded hover:bg-gold transition">Enquire →</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- SHIPPING -->
-<section id="shipping" class="bg-cream py-24">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
-
-        <div class="relative">
-            <img src="https://images.unsplash.com/photo-1494412574643-35d324698f54?auto=format&fit=crop&w=1000&q=85"
-                 class="rounded-xl w-full h-[420px] object-cover"
-                 alt="International shipping and cargo logistics">
-
-            <div class="absolute bottom-6 right-6 bg-white p-6 rounded-lg shadow-xl">
-                <h3 class="font-bold text-navy text-lg">Worldwide Delivery</h3>
-                <p class="text-xs text-slate-500 mt-1">Shipping coordination across markets</p>
-            </div>
-        </div>
-
-        <div>
-            <span class="text-gold text-xs font-bold tracking-[3px] uppercase">International Logistics</span>
-            <h2 class="font-display text-3xl md:text-4xl font-extrabold text-navy mt-4 leading-tight">
-                From Our Global Network to Your Doorstep.
-            </h2>
-            <p class="text-slate-500 leading-8 mt-6">
-                Buying a vehicle internationally should be a seamless experience.
-                Ignitia Strategies helps coordinate the process, from vehicle sourcing
-                and purchase documentation to shipping and delivery.
-            </p>
-
-            <div class="space-y-6 mt-8">
-                <div class="flex gap-4">
-                    <div class="w-12 h-12 rounded-lg bg-white text-gold flex items-center justify-center text-xl shrink-0">01</div>
-                    <div>
-                        <h3 class="font-bold text-navy">Vehicle Sourcing</h3>
-                        <p class="text-sm text-slate-500 mt-1">Choose your preferred vehicle from our available inventory or request a specific model.</p>
-                    </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl animate-fade-up">
+                <!-- Eyebrow Badge -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-obsidian-800/90 border border-champagne-500/30 text-champagne-300 text-xs font-medium tracking-[0.18em] uppercase mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne-400 animate-pulse"></span>
+                    <span>Private Automotive Acquisition & Global Logistics</span>
                 </div>
 
-                <div class="flex gap-4">
-                    <div class="w-12 h-12 rounded-lg bg-white text-gold flex items-center justify-center text-xl shrink-0">02</div>
-                    <div>
-                        <h3 class="font-bold text-navy">Documentation & Purchase</h3>
-                        <p class="text-sm text-slate-500 mt-1">We coordinate the purchase process and relevant vehicle documentation.</p>
-                    </div>
-                </div>
+                <!-- Main Headline -->
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-semibold text-white leading-[1.08] tracking-tight">
+                    Curated Luxury Automobiles &amp; 
+                    <span class="italic font-normal text-transparent bg-clip-text bg-gold-gradient">Global Direct Importation</span>
+                </h1>
 
-                <div class="flex gap-4">
-                    <div class="w-12 h-12 rounded-lg bg-white text-gold flex items-center justify-center text-xl shrink-0">03</div>
-                    <div>
-                        <h3 class="font-bold text-navy">Shipping & Delivery</h3>
-                        <p class="text-sm text-slate-500 mt-1">We help coordinate shipping arrangements, destination clearance and delivery.</p>
-                    </div>
-                </div>
-            </div>
-
-            <a href="#contact" class="inline-block bg-navy text-white px-7 py-4 rounded-md mt-9 hover:bg-gold transition font-semibold">
-                Discuss Shipping Options →
-            </a>
-        </div>
-    </div>
-</section>
-
-
-<!-- ABOUT -->
-<section id="about" class="py-24">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-16 items-center">
-        <div>
-            <span class="text-gold text-xs font-bold tracking-[3px] uppercase">About Ignitia Strategies</span>
-            <h2 class="font-display text-3xl md:text-4xl font-extrabold text-navy mt-4 leading-tight">
-                More Than Cars. <br> A Better Ownership Experience.
-            </h2>
-            <p class="text-slate-500 mt-6 leading-8">
-                Ignitia Strategies is focused on connecting customers with quality
-                automobiles and dependable vehicle sourcing and logistics solutions.
-            </p>
-            <p class="text-slate-500 mt-4 leading-8">
-                Our approach combines vehicle selection, transparent communication
-                and organised delivery coordination to make your next vehicle purchase
-                easier and more convenient.
-            </p>
-            <a href="#contact" class="inline-block text-gold font-bold mt-8">Learn More About Us →</a>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=85"
-                 class="rounded-xl h-64 w-full object-cover" alt="Premium vehicle">
-            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=85"
-                 class="rounded-xl h-64 w-full object-cover mt-10" alt="Sports car">
-        </div>
-    </div>
-</section>
-
-
-<!-- CTA -->
-<section class="bg-navy py-20">
-    <div class="max-w-5xl mx-auto px-5 text-center">
-        <span class="text-gold text-xs tracking-[3px] uppercase font-bold">Your Next Vehicle Awaits</span>
-        <h2 class="font-display text-3xl md:text-5xl font-extrabold text-white mt-5">
-            Ready to Find Your Perfect Car?
-        </h2>
-        <p class="text-slate-300 mt-5 max-w-2xl mx-auto leading-7">
-            Tell us what you're looking for. Our team will help you explore available
-            vehicles, pricing and international shipping arrangements.
-        </p>
-        <a href="#contact" class="inline-block bg-gold text-navy font-bold px-9 py-4 rounded-md mt-9 hover:bg-white transition">
-            Start Your Enquiry →
-        </a>
-    </div>
-</section>
-
-
-<!-- CONTACT -->
-<section id="contact" class="py-24 bg-cream">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-16">
-
-        <div>
-            <span class="text-gold text-xs font-bold tracking-[3px] uppercase">Get In Touch</span>
-            <h2 class="font-display text-4xl font-extrabold text-navy mt-4">Let's Find Your Next Car.</h2>
-            <p class="text-slate-500 mt-5 leading-8">
-                Have a vehicle in mind? Interested in importing a car?
-                Send us an enquiry and let's discuss your requirements.
-            </p>
-
-            <div class="space-y-6 mt-10">
-                <div class="flex gap-4 items-center">
-                    <div class="bg-white w-12 h-12 rounded-lg flex items-center justify-center text-gold text-xl">✉</div>
-                    <div>
-                        <p class="text-xs text-slate-400">Email Address</p>
-                        <p class="font-bold text-navy">info@ignitiastrategies.com</p>
-                    </div>
-                </div>
-
-                <div class="flex gap-4 items-center">
-                    <div class="bg-white w-12 h-12 rounded-lg flex items-center justify-center text-gold text-xl">☎</div>
-                    <div>
-                        <p class="text-xs text-slate-400">Phone / WhatsApp</p>
-                        <p class="font-bold text-navy">+234 XXX XXX XXXX</p>
-                    </div>
-                </div>
-
-                <div class="flex gap-4 items-center">
-                    <div class="bg-white w-12 h-12 rounded-lg flex items-center justify-center text-gold text-xl">⌖</div>
-                    <div>
-                        <p class="text-xs text-slate-400">Location</p>
-                        <p class="font-bold text-navy">Nigeria</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <form class="bg-white p-7 md:p-10 rounded-xl shadow-sm" id="enquiryForm">
-            <h3 class="text-xl font-bold text-navy mb-7">Send an Enquiry</h3>
-
-            <div class="grid md:grid-cols-2 gap-5">
-                <div>
-                    <label class="text-sm font-semibold">Full Name</label>
-                    <input required type="text" placeholder="Your name"
-                           class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold">
-                </div>
-                <div>
-                    <label class="text-sm font-semibold">Phone Number</label>
-                    <input required type="tel" placeholder="+234"
-                           class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold">
-                </div>
-            </div>
-
-            <div class="mt-5">
-                <label class="text-sm font-semibold">Email Address</label>
-                <input required type="email" placeholder="you@example.com"
-                       class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold">
-            </div>
-
-            <div class="mt-5">
-                <label class="text-sm font-semibold">Vehicle of Interest</label>
-                <select class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold">
-                    <option>Select a vehicle</option>
-                    <option>Mercedes-Benz E-Class</option>
-                    <option>BMW X5</option>
-                    <option>Porsche 911 Carrera</option>
-                    <option>Audi Q8</option>
-                    <option>Chevrolet Camaro</option>
-                    <option>Tesla Model 3</option>
-                    <option>Other / Custom Request</option>
-                </select>
-            </div>
-
-            <div class="mt-5">
-                <label class="text-sm font-semibold">Your Message</label>
-                <textarea rows="4" placeholder="Tell us about the car you want..."
-                          class="w-full border border-slate-200 rounded-md px-4 py-3 mt-2 outline-none focus:border-gold"></textarea>
-            </div>
-
-            <button type="submit" class="w-full bg-navy text-white font-bold py-4 rounded-md mt-6 hover:bg-gold transition">
-                Submit Enquiry →
-            </button>
-            <p id="formMessage" class="hidden text-sm text-green-700 mt-4">Thank you! Please connect this form to your enquiry handling system.</p>
-        </form>
-    </div>
-</section>
-
-
-<!-- FOOTER -->
-<footer class="bg-[#0A1421] text-white pt-16 pb-8">
-    <div class="max-w-7xl mx-auto px-5 lg:px-8">
-
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 pb-14">
-
-            <div>
-                <h2 class="font-display font-extrabold text-xl tracking-wider">IGNITIA</h2>
-                <p class="text-gold text-[10px] tracking-[4px] mt-1">STRATEGIES</p>
-                <p class="text-slate-400 text-sm leading-7 mt-6">
-                    Connecting you to exceptional automobiles through
-                    premium sourcing and international logistics.
+                <p class="mt-6 text-base sm:text-lg text-platinum-300/90 max-w-2xl leading-relaxed font-light">
+                    From flagship executive sedans to rare collector exotics, Ignitia Strategies sources, inspects, ships, and clears world-class automobiles directly from North America, Europe, and the UAE to your residence.
                 </p>
             </div>
 
-            <div>
-                <h3 class="font-bold mb-6">Quick Links</h3>
-                <div class="space-y-4 text-sm text-slate-400">
-                    <a href="#" class="block hover:text-gold">Home</a>
-                    <a href="#inventory" class="block hover:text-gold">Our Vehicles</a>
-                    <a href="#shipping" class="block hover:text-gold">Shipping Information</a>
-                    <a href="#about" class="block hover:text-gold">About Us</a>
-                </div>
+            <!-- Quick Vehicle Search & Filter Bar -->
+            <div class="mt-10 glass-panel rounded-2xl p-4 sm:p-5 shadow-card-luxury border border-white/10 max-w-5xl animate-fade-up">
+                <form id="hero-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
+                    <!-- Keyword / Make Search -->
+                    <div>
+                        <label for="hero-keyword" class="block text-[11px] font-semibold uppercase tracking-wider text-platinum-400 mb-1.5">Make, Model or Keyword</label>
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="hero-keyword" 
+                                placeholder="e.g., G63, Porsche, Range Rover..." 
+                                class="w-full bg-obsidian-900/90 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-platinum-400/60 focus:outline-none focus:border-champagne-400 transition-colors"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Category Select -->
+                    <div>
+                        <label for="hero-category" class="block text-[11px] font-semibold uppercase tracking-wider text-platinum-400 mb-1.5">Body &amp; Segment</label>
+                        <select id="hero-category" class="w-full bg-obsidian-900/90 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne-400 transition-colors">
+                            <option value="all">All Segments</option>
+                            <option value="Luxury Sedans">Luxury Sedans</option>
+                            <option value="Executive SUVs">Executive SUVs</option>
+                            <option value="Performance & Exotics">Performance &amp; Exotics</option>
+                            <option value="Pre-Order / In-Transit">Pre-Order / In-Transit</option>
+                        </select>
+                    </div>
+
+                    <!-- Availability Status -->
+                    <div>
+                        <label for="hero-status" class="block text-[11px] font-semibold uppercase tracking-wider text-platinum-400 mb-1.5">Acquisition Status</label>
+                        <select id="hero-status" class="w-full bg-obsidian-900/90 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne-400 transition-colors">
+                            <option value="all">Showroom &amp; In-Transit</option>
+                            <option value="In Showroom">In Showroom (Ready)</option>
+                            <option value="In-Transit">In-Transit / Pre-Order</option>
+                        </select>
+                    </div>
+
+                    <!-- Action Button -->
+                    <div>
+                        <button type="submit" class="w-full py-3 px-6 rounded-xl bg-gold-gradient text-obsidian-950 font-semibold text-sm tracking-wide hover:brightness-110 transition-all shadow-gold-glow flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+                            </svg>
+                            <span>Explore Fleet</span>
+                        </button>
+                    </div>
+                </form>
             </div>
 
-            <div>
-                <h3 class="font-bold mb-6">Our Services</h3>
-                <div class="space-y-4 text-sm text-slate-400">
-                    <p>Luxury Vehicle Sales</p>
-                    <p>International Car Sourcing</p>
-                    <p>Vehicle Importation</p>
-                    <p>Shipping Coordination</p>
+            <!-- Key Trust Metrics Strip -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-5 max-w-5xl">
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-obsidian-900/70 border border-white/[0.06]">
+                    <div class="w-11 h-11 rounded-xl bg-champagne-500/10 border border-champagne-500/30 flex items-center justify-center shrink-0 text-champagne-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-lg font-semibold text-white">4 Global Sourcing Hubs</p>
+                        <p class="text-xs text-platinum-400 mt-1 leading-relaxed">Direct allocation in Miami, Munich, Dubai &amp; Toronto.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-obsidian-900/70 border border-white/[0.06]">
+                    <div class="w-11 h-11 rounded-xl bg-champagne-500/10 border border-champagne-500/30 flex items-center justify-center shrink-0 text-champagne-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-lg font-semibold text-white">150-Point Certified Audits</p>
+                        <p class="text-xs text-platinum-400 mt-1 leading-relaxed">Paint-depth telemetry, OBD diagnostics &amp; clean title guarantee.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-obsidian-900/70 border border-white/[0.06]">
+                    <div class="w-11 h-11 rounded-xl bg-champagne-500/10 border border-champagne-500/30 flex items-center justify-center shrink-0 text-champagne-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <p class="text-lg font-semibold text-white">Port-to-Door Clearing</p>
+                        <p class="text-xs text-platinum-400 mt-1 leading-relaxed">Insured enclosed container transit &amp; full customs duty handling.</p>
+                    </div>
                 </div>
             </div>
-
-            <div>
-                <h3 class="font-bold mb-6">Contact Us</h3>
-                <div class="space-y-4 text-sm text-slate-400">
-                    <p>info@ignitiastrategies.com</p>
-                    <p>+234 XXX XXX XXXX</p>
-                    <p>Nigeria</p>
-                </div>
-            </div>
-
         </div>
+    </section>
 
-        <div class="border-t border-white/10 pt-7 flex flex-col md:flex-row justify-between gap-4 text-xs text-slate-500">
-            <p>© 2026 Ignitia Strategies. All rights reserved.</p>
-            <p>Premium Automobiles. Global Reach.</p>
+    <!-- ========================================================= -->
+    <!-- 3. CURATED SHOWROOM INVENTORY GRID                        -->
+    <!-- ========================================================= -->
+    <section id="inventory" class="py-20 lg:py-28 border-t border-white/[0.06] bg-obsidian-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header & Filter Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-champagne-400">The Collection</span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2">
+                        Curated Showroom Inventory
+                    </h2>
+                    <p class="text-platinum-400 text-sm sm:text-base mt-3 max-w-xl">
+                        Every vehicle in our portfolio is hand-selected for provenance, low mileage, and factory specification excellence.
+                    </p>
+                </div>
+
+                <!-- Interactive Category Filter Pills -->
+                <div id="category-filters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-champagne-500 text-obsidian-950 font-semibold">
+                        All Vehicles
+                    </button>
+                    <button data-filter="Luxury Sedans" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-obsidian-800 text-platinum-300 hover:text-white border border-white/10">
+                        Luxury Sedans
+                    </button>
+                    <button data-filter="Executive SUVs" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-obsidian-800 text-platinum-300 hover:text-white border border-white/10">
+                        Executive SUVs
+                    </button>
+                    <button data-filter="Performance & Exotics" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-obsidian-800 text-platinum-300 hover:text-white border border-white/10">
+                        Performance &amp; Exotics
+                    </button>
+                    <button data-filter="Pre-Order / In-Transit" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-obsidian-800 text-platinum-300 hover:text-white border border-white/10">
+                        Pre-Order / In-Transit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Filter Status Bar -->
+            <div id="filter-status-bar" class="hidden mb-6 flex items-center justify-between px-4 py-3 rounded-xl bg-obsidian-900 border border-champagne-500/25 text-xs sm:text-sm">
+                <span id="filter-status-text" class="text-platinum-300">Showing filtered results</span>
+                <button id="reset-filters-btn" class="text-champagne-400 hover:underline font-medium">Reset Filters</button>
+            </div>
+
+            <!-- Dynamic Inventory Grid -->
+            <div id="inventory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Vehicle cards rendered dynamically via JS -->
+            </div>
+
+            <!-- Empty State (If Search Yields Zero Matches) -->
+            <div id="inventory-empty" class="hidden text-center py-16 px-4 rounded-2xl bg-obsidian-900/60 border border-white/10">
+                <p class="font-serif text-2xl text-white">No matching vehicles in current showroom allocation</p>
+                <p class="text-sm text-platinum-400 mt-2 max-w-md mx-auto">Our sourcing desk can acquire this exact configuration from our partner hubs within 72 hours.</p>
+                <a href="#sourcing-form-section" class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-xl bg-gold-gradient text-obsidian-950 font-semibold text-sm">
+                    Request Custom Sourcing
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. BESPOKE IMPORTATION & SOURCING CONCIERGE               -->
+    <!-- ========================================================= -->
+    <section id="bespoke-importation" class="py-20 lg:py-28 border-t border-white/[0.06] bg-obsidian-900/60 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="max-w-3xl mb-16">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-champagne-400">Turnkey Global Acquisition</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2">
+                    Bespoke Importation &amp; Sourcing Protocol
+                </h2>
+                <p class="text-platinum-300 text-sm sm:text-base mt-4 leading-relaxed">
+                    Bypass middlemen markups and opaque salvage histories. Our 4-stage transparent acquisition pipeline gives you direct institutional access to private dealer allocations, Manheim/Adesa executive lanes, and European marque boutiques.
+                </p>
+            </div>
+
+            <!-- 4-Step Transparent Timeline -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                <!-- Step 1 -->
+                <div class="relative p-7 rounded-2xl bg-obsidian-850 border border-white/[0.07] hover:border-champagne-500/40 transition-all group">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-serif text-4xl font-bold text-champagne-400/90">01</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-obsidian-800 text-platinum-400 border border-white/5">Days 1–4</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white group-hover:text-champagne-300 transition-colors">
+                        Global Auction &amp; Dealer Sourcing
+                    </h3>
+                    <p class="text-sm text-platinum-400 mt-3 leading-relaxed">
+                        Direct bidding on closed-lane executive auctions and franchise dealerships across the US, Germany, UAE, and Canada to secure exact trim and colorway specs.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative p-7 rounded-2xl bg-obsidian-850 border border-white/[0.07] hover:border-champagne-500/40 transition-all group">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-serif text-4xl font-bold text-champagne-400/90">02</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-obsidian-800 text-platinum-400 border border-white/5">Days 5–7</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white group-hover:text-champagne-300 transition-colors">
+                        150-Point Pre-Purchase Inspection
+                    </h3>
+                    <p class="text-sm text-platinum-400 mt-3 leading-relaxed">
+                        On-site master technician audit including micrometer paint-depth readings, live 4K video walkaround, full Carfax/AutoCheck verification, and compression diagnostics.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative p-7 rounded-2xl bg-obsidian-850 border border-white/[0.07] hover:border-champagne-500/40 transition-all group">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-serif text-4xl font-bold text-champagne-400/90">03</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-obsidian-800 text-platinum-400 border border-white/5">Weeks 2–5</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white group-hover:text-champagne-300 transition-colors">
+                        Insured RoRo / Container Shipping
+                    </h3>
+                    <p class="text-sm text-platinum-400 mt-3 leading-relaxed">
+                        Enclosed flatbed transport to port, custom wheel-chock containerization or climate-shielded RoRo vessel booking with 110% marine transit insurance and live GPS tracking.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative p-7 rounded-2xl bg-obsidian-850 border border-white/[0.07] hover:border-champagne-500/40 transition-all group">
+                    <div class="flex items-center justify-between mb-6">
+                        <span class="font-serif text-4xl font-bold text-champagne-400/90">04</span>
+                        <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-obsidian-800 text-platinum-400 border border-white/5">Final Mile</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white group-hover:text-champagne-300 transition-colors">
+                        Customs Clearing &amp; Doorstep Delivery
+                    </h3>
+                    <p class="text-sm text-platinum-400 mt-3 leading-relaxed">
+                        End-to-end customs duty valuation, terminal release, registration documentation, and enclosed carrier delivery directly to your home or executive office.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Custom Vehicle Sourcing Request Form -->
+            <div id="sourcing-form-section" class="scroll-mt-28 rounded-3xl bg-obsidian-850 border border-champagne-500/25 p-6 sm:p-10 lg:p-12 shadow-card-luxury">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                    
+                    <!-- Left Column: Concierge Brief -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-champagne-500/10 border border-champagne-500/30 text-champagne-300 text-xs font-medium">
+                            <span>Bespoke Commission Desk</span>
+                        </div>
+                        <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-white leading-tight">
+                            Commission Your Exact Specification
+                        </h3>
+                        <p class="text-sm text-platinum-300 leading-relaxed">
+                            Share your target model, preferred origin hub, and budget envelope. Within 24 business hours, a Senior Acquisition Strategist will present three vetted, inspection-ready options with complete landed-cost breakdowns.
+                        </p>
+
+                        <div class="space-y-4 pt-2 border-t border-white/10">
+                            <div class="flex items-center gap-3 text-sm text-platinum-300">
+                                <span class="w-6 h-6 rounded-full bg-champagne-500/15 text-champagne-400 flex items-center justify-center text-xs font-bold">✓</span>
+                                <span>Zero-obligation sourcing dossier within 24 hours</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-platinum-300">
+                                <span class="w-6 h-6 rounded-full bg-champagne-500/15 text-champagne-400 flex items-center justify-center text-xs font-bold">✓</span>
+                                <span>Escrow-protected milestone acquisition payments</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-sm text-platinum-300">
+                                <span class="w-6 h-6 rounded-full bg-champagne-500/15 text-champagne-400 flex items-center justify-center text-xs font-bold">✓</span>
+                                <span>Full factory build-sheet &amp; VIN history disclosure</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Form -->
+                    <div class="lg:col-span-7">
+                        <form id="custom-sourcing-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-medium text-platinum-300 mb-1.5">Full Name *</label>
+                                <input type="text" name="fullName" required placeholder="e.g., Alexander Vance" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-platinum-400/50 focus:outline-none focus:border-champagne-400" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-platinum-300 mb-1.5">Direct Phone / WhatsApp *</label>
+                                <input type="tel" name="phone" required placeholder="+1 (305) 555-0194" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-platinum-400/50 focus:outline-none focus:border-champagne-400" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-platinum-300 mb-1.5">Email Address *</label>
+                                <input type="email" name="email" required placeholder="client@privateoffice.com" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-platinum-400/50 focus:outline-none focus:border-champagne-400" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-platinum-300 mb-1.5">Target Make, Model &amp; Year *</label>
+                                <input type="text" name="vehicleSpec" required placeholder="e.g., 2025 Mercedes-AMG G63 Magno" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-platinum-400/50 focus:outline-none focus:border-champagne-400" />
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-platinum-300 mb-1.5">Preferred Origin Market</label>
+                                <select name="originHub" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne-400">
+                                    <option value="United States">United States (US Spec)</option>
+                                    <option value="Europe / Germany">Europe / Germany (Euro Spec)</option>
+                                    <option value="UAE / Dubai">UAE / Dubai (GCC Spec)</option>
+                                    <option value="Canada">Canada (Canadian Spec)</option>
+                                    <option value="Best Global Allocation">Best Available Global Allocation</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-platinum-300 mb-1.5">Target Landed Budget (USD)</label>
+                                <select name="budgetRange" class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne-400">
+                                    <option value="$65,000 – $100,000">$65,000 – $100,000</option>
+                                    <option value="$100,000 – $175,000">$100,000 – $175,000</option>
+                                    <option value="$175,000 – $300,000">$175,000 – $300,000</option>
+                                    <option value="$300,000+ (Collector / Exotic)">$300,000+ (Collector / Exotic)</option>
+                                </select>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-medium text-platinum-300 mb-1.5">Exterior/Interior Trim Preferences &amp; Delivery Destination</label>
+                                <textarea name="notes" rows="3" placeholder="Specify exterior paint, leather interior, wheel package, shipping method (Container vs. RoRo), and destination port/city..." class="w-full bg-obsidian-900 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-platinum-400/50 focus:outline-none focus:border-champagne-400"></textarea>
+                            </div>
+                            <div class="sm:col-span-2 pt-2">
+                                <button type="submit" class="w-full py-4 px-6 rounded-xl bg-gold-gradient text-obsidian-950 font-semibold text-sm tracking-wide shadow-gold-glow hover:brightness-110 active:scale-[0.99] transition-all">
+                                    Submit Bespoke Sourcing Brief
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 5. IMPORT LANDED-COST & DUTY ESTIMATOR WIDGET             -->
+    <!-- ========================================================= -->
+    <section id="cost-estimator" class="py-20 lg:py-28 border-t border-white/[0.06] bg-obsidian-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-champagne-400">Transparent Logistics Intelligence</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-white mt-2">
+                    Import Landed-Cost &amp; Duty Estimator
+                </h2>
+                <p class="text-platinum-400 text-sm sm:text-base mt-3">
+                    Model real-time ocean freight, marine transit insurance, customs duty valuation, and port clearing fees by origin hub and vehicle class.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Left Panel: Controls -->
+                <div class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-obsidian-900 border border-white/[0.08] flex flex-col justify-between space-y-7">
+                    
+                    <!-- Origin Hub Selector -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-platinum-300 mb-3">1. Select Origin Sourcing Hub</label>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="hub-selector">
+                            <button type="button" data-hub="US" class="hub-btn active p-3.5 rounded-xl border border-champagne-400 bg-champagne-500/15 text-left transition-all">
+                                <span class="block text-xs font-bold text-white">United States</span>
+                                <span class="block text-[11px] text-champagne-300 mt-0.5">Miami / Newark</span>
+                            </button>
+                            <button type="button" data-hub="DE" class="hub-btn p-3.5 rounded-xl border border-white/10 bg-obsidian-850 text-left hover:border-white/25 transition-all">
+                                <span class="block text-xs font-bold text-white">Europe / DE</span>
+                                <span class="block text-[11px] text-platinum-400 mt-0.5">Bremerhaven</span>
+                            </button>
+                            <button type="button" data-hub="UAE" class="hub-btn p-3.5 rounded-xl border border-white/10 bg-obsidian-850 text-left hover:border-white/25 transition-all">
+                                <span class="block text-xs font-bold text-white">UAE / Dubai</span>
+                                <span class="block text-[11px] text-platinum-400 mt-0.5">Jebel Ali</span>
+                            </button>
+                            <button type="button" data-hub="CA" class="hub-btn p-3.5 rounded-xl border border-white/10 bg-obsidian-850 text-left hover:border-white/25 transition-all">
+                                <span class="block text-xs font-bold text-white">Canada</span>
+                                <span class="block text-[11px] text-platinum-400 mt-0.5">Montreal / Halifax</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Category & Shipping Method -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="est-category" class="block text-xs font-semibold uppercase tracking-wider text-platinum-300 mb-2">2. Vehicle Segment</label>
+                            <select id="est-category" class="w-full bg-obsidian-850 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne-400">
+                                <option value="sedan">Luxury Sedan (Duty Tier Standard)</option>
+                                <option value="suv" selected>Executive SUV / 4x4</option>
+                                <option value="exotic">Performance / Exotic Coupe</option>
+                                <option value="ev">Hybrid / Electric Luxury (Reduced Levy)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="est-shipping" class="block text-xs font-semibold uppercase tracking-wider text-platinum-300 mb-2">3. Marine Transit Method</label>
+                            <select id="est-shipping" class="w-full bg-obsidian-850 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-champagne-400">
+                                <option value="container" selected>Dedicated Enclosed Container (Recommended)</option>
+                                <option value="roro">Climate-Protected RoRo Vessel</option>
+                                <option value="air">Priority Air Charter (Exotics Only)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Purchase Price (FOB) Slider -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="est-price-slider" class="text-xs font-semibold uppercase tracking-wider text-platinum-300">4. Source Vehicle Purchase Price (FOB)</label>
+                            <span id="est-price-display" class="font-serif text-2xl font-bold text-champagne-400">$125,000</span>
+                        </div>
+                        <input id="est-price-slider" type="range" min="35000" max="450000" step="5000" value="125000" class="w-full" />
+                        <div class="flex justify-between text-[11px] text-platinum-400 mt-1.5">
+                            <span>$35,000</span>
+                            <span>$150,000</span>
+                            <span>$300,000</span>
+                            <span>$450,000+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Live Breakdown Output -->
+                <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-obsidian-850 to-obsidian-900 border border-champagne-500/30 shadow-card-luxury flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                            <span class="text-xs font-semibold uppercase tracking-widest text-champagne-400">Estimated Dossier</span>
+                            <span id="est-transit-time" class="px-3 py-1 rounded-full bg-obsidian-800 text-xs text-platinum-200 border border-white/10">Est. Transit: 24–32 Days</span>
+                        </div>
+
+                        <div class="mt-6 space-y-3.5 text-sm">
+                            <div class="flex justify-between text-platinum-300">
+                                <span>Source Vehicle Value (FOB)</span>
+                                <span id="out-fob" class="font-medium text-white">$125,000</span>
+                            </div>
+                            <div class="flex justify-between text-platinum-300">
+                                <span>150-Point Inspection &amp; Export Docs</span>
+                                <span id="out-inspection" class="font-medium text-white">$950</span>
+                            </div>
+                            <div class="flex justify-between text-platinum-300">
+                                <span>Ocean / Air Freight &amp; Marine Insurance</span>
+                                <span id="out-freight" class="font-medium text-white">$4,200</span>
+                            </div>
+                            <div class="flex justify-between text-platinum-300">
+                                <span>Customs Duty, Tariff &amp; Port Clearing</span>
+                                <span id="out-duty" class="font-medium text-white">$27,500</span>
+                            </div>
+                            <div class="flex justify-between text-platinum-300">
+                                <span>Ignitia Concierge Acquisition Fee (3.5%)</span>
+                                <span id="out-fee" class="font-medium text-white">$4,375</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-champagne-500/30">
+                        <div class="flex items-baseline justify-between">
+                            <div>
+                                <span class="block text-xs uppercase tracking-wider text-platinum-400">Estimated Total Landed Cost</span>
+                                <span class="text-[11px] text-platinum-400/80">Delivered &amp; cleared to your door</span>
+                            </div>
+                            <span id="out-total" class="font-serif text-3xl sm:text-4xl font-bold text-champagne-300">$162,025</span>
+                        </div>
+
+                        <button type="button" id="lock-estimate-btn" class="mt-6 w-full py-3.5 px-5 rounded-xl bg-gold-gradient text-obsidian-950 font-semibold text-sm hover:brightness-110 transition-all shadow-gold-glow">
+                            Lock Quote &amp; Consult Logistics Desk
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 6. EDITORIAL FOOTER & SHOWROOM CONCIERGE                  -->
+    <!-- ========================================================= -->
+    <footer id="concierge-footer" class="border-t border-white/[0.08] bg-obsidian-900 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/[0.08]">
+                
+                <!-- Brand & Statement -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-obsidian-950 border border-champagne-500/40 flex items-center justify-center text-champagne-400">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z"/>
+                            </svg>
+                        </div>
+                        <span class="font-serif text-2xl font-semibold tracking-wider text-white uppercase">
+                            Ignitia <span class="text-champagne-400 font-normal">Strategies</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-platinum-400 leading-relaxed">
+                        A premier automotive brokerage and international importation house dedicated to discerning collectors, diplomats, and executive fleet principals.
+                    </p>
+                    <div class="pt-2 text-xs text-platinum-400 space-y-1">
+                        <p><strong class="text-platinum-200">Flagship Salon:</strong> Plot 1420 Diplomatic Drive, Central Business District</p>
+                        <p><strong class="text-platinum-200">Private Concierge Desk:</strong> +1 (305) 890-4420 &bull; concierge@ignitiastrategies.com</p>
+                    </div>
+                </div>
+
+                <!-- Consultation Hours -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-400">Salon &amp; Consultation Hours</h4>
+                    <ul class="text-sm text-platinum-300 space-y-2">
+                        <li class="flex justify-between">
+                            <span class="text-platinum-400">Monday – Friday</span>
+                            <span>09:00 – 19:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="text-platinum-400">Saturday</span>
+                            <span>10:00 – 17:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span class="text-platinum-400">Sunday</span>
+                            <span class="text-champagne-400">Private Appointment</span>
+                        </li>
+                    </ul>
+                    <p class="text-xs text-platinum-400 pt-2">
+                        24/7 live auction desk coverage across EST, CET, and GST time zones.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-400">Navigation</h4>
+                    <ul class="text-sm text-platinum-300 space-y-2">
+                        <li><a href="#inventory" class="hover:text-champagne-400 transition-colors">Showroom Fleet</a></li>
+                        <li><a href="#bespoke-importation" class="hover:text-champagne-400 transition-colors">4-Step Importation</a></li>
+                        <li><a href="#cost-estimator" class="hover:text-champagne-400 transition-colors">Duty &amp; Landed Estimator</a></li>
+                        <li><a href="#sourcing-form-section" class="hover:text-champagne-400 transition-colors">Bespoke Sourcing</a></li>
+                    </ul>
+                </div>
+
+                <!-- Private Inventory Alert Signup -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-400">Off-Market Allocation Alerts</h4>
+                    <p class="text-xs text-platinum-400 leading-relaxed">
+                        Receive priority dossiers on incoming collector vehicles and pre-port allocations before public listing.
+                    </p>
+                    <form id="newsletter-form" class="space-y-2.5 pt-1">
+                        <input type="email" required placeholder="Enter executive email..." class="w-full bg-obsidian-950 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-platinum-400/50 focus:outline-none focus:border-champagne-400" />
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-obsidian-800 hover:bg-champagne-500 hover:text-obsidian-950 text-champagne-300 border border-champagne-500/30 font-semibold text-xs uppercase tracking-wider transition-all">
+                            Join Allocation List
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bottom Legal Row -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-platinum-400">
+                <p>&copy; <span id="current-year"></span> Ignitia Strategies Automotive Group. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <span>Licensed International Auto Broker</span>
+                    <span>&bull;</span>
+                    <span>Bonded Customs Logistics Partner</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- VEHICLE DOSSIER & DIRECT INQUIRY MODAL                    -->
+    <!-- ========================================================= -->
+    <div id="vehicle-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md overflow-y-auto">
+        <div class="relative w-full max-w-4xl rounded-3xl bg-obsidian-900 border border-champagne-500/30 shadow-card-luxury overflow-hidden my-auto animate-fade-up">
+            
+            <!-- Close Button -->
+            <button id="close-modal-btn" aria-label="Close Dossier" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-obsidian-950/85 border border-white/15 text-white hover:text-champagne-400 flex items-center justify-center transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left: High-Res Visual & Technical Spec Matrix -->
+                <div class="lg:col-span-7 bg-obsidian-950 flex flex-col">
+                    <div class="relative h-64 sm:h-80 overflow-hidden">
+                        <img id="modal-image" src="" alt="Vehicle Preview" class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-950 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-6 flex items-center gap-2">
+                            <span id="modal-status-badge" class="px-3 py-1 rounded-full text-xs font-semibold"></span>
+                            <span id="modal-origin-badge" class="px-3 py-1 rounded-full text-xs font-medium bg-obsidian-900/90 text-platinum-200 border border-white/10"></span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-5 flex-1">
+                        <div>
+                            <p id="modal-category" class="text-xs uppercase tracking-[0.2em] text-champagne-400 font-semibold"></p>
+                            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-1"></h3>
+                            <p id="modal-price" class="text-xl font-bold text-champagne-300 mt-2"></p>
+                        </div>
+
+                        <!-- Key Technical Grid -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                            <div class="p-3 rounded-xl bg-obsidian-900 border border-white/[0.06]">
+                                <span class="block text-[10px] uppercase tracking-wider text-platinum-400">Powertrain</span>
+                                <span id="modal-powertrain" class="text-xs font-semibold text-white mt-0.5 block"></span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian-900 border border-white/[0.06]">
+                                <span class="block text-[10px] uppercase tracking-wider text-platinum-400">Mileage</span>
+                                <span id="modal-mileage" class="text-xs font-semibold text-white mt-0.5 block"></span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian-900 border border-white/[0.06]">
+                                <span class="block text-[10px] uppercase tracking-wider text-platinum-400">0–60 mph</span>
+                                <span id="modal-accel" class="text-xs font-semibold text-white mt-0.5 block"></span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian-900 border border-white/[0.06]">
+                                <span class="block text-[10px] uppercase tracking-wider text-platinum-400">Exterior</span>
+                                <span id="modal-exterior" class="text-xs font-semibold text-white mt-0.5 block"></span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian-900 border border-white/[0.06]">
+                                <span class="block text-[10px] uppercase tracking-wider text-platinum-400">Interior</span>
+                                <span id="modal-interior" class="text-xs font-semibold text-white mt-0.5 block"></span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-obsidian-900 border border-white/[0.06]">
+                                <span class="block text-[10px] uppercase tracking-wider text-platinum-400">VIN / Audit</span>
+                                <span id="modal-vin" class="text-xs font-semibold text-emerald-400 mt-0.5 block"></span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-semibold uppercase tracking-wider text-platinum-300 mb-2">Provenance &amp; Factory Highlights</h4>
+                            <p id="modal-description" class="text-xs sm:text-sm text-platinum-400 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Direct Vehicle Reservation / Inquiry Form -->
+                <div class="lg:col-span-5 p-6 sm:p-8 bg-obsidian-900 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-champagne-400">Direct Acquisition</span>
+                        <h4 class="font-serif text-2xl font-semibold text-white mt-1">Request Full Dossier or Reserve</h4>
+                        <p class="text-xs text-platinum-400 mt-2 leading-relaxed">
+                            Receive the 150-point inspection PDF, Carfax report, and private viewing or doorstep delivery schedule.
+                        </p>
+
+                        <form id="modal-inquiry-form" class="mt-6 space-y-3.5">
+                            <input type="hidden" id="modal-vehicle-id" name="vehicleId" />
+                            <div>
+                                <label class="block text-xs text-platinum-300 mb-1">Your Name *</label>
+                                <input type="text" required placeholder="Full Name" class="w-full bg-obsidian-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne-400" />
+                            </div>
+                            <div>
+                                <label class="block text-xs text-platinum-300 mb-1">Email Address *</label>
+                                <input type="email" required placeholder="name@domain.com" class="w-full bg-obsidian-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne-400" />
+                            </div>
+                            <div>
+                                <label class="block text-xs text-platinum-300 mb-1">Phone / WhatsApp *</label>
+                                <input type="tel" required placeholder="+1 (555) 000-0000" class="w-full bg-obsidian-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne-400" />
+                            </div>
+                            <div>
+                                <label class="block text-xs text-platinum-300 mb-1">Acquisition Intent</label>
+                                <select class="w-full bg-obsidian-950 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-champagne-400">
+                                    <option>Request Inspection PDF &amp; Build Sheet</option>
+                                    <option>Schedule Private Showroom Viewing</option>
+                                    <option>Place 72-Hour Hold / Deposit</option>
+                                    <option>Request International Doorstep Quote</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full mt-2 py-3.5 px-5 rounded-xl bg-gold-gradient text-obsidian-950 font-semibold text-sm shadow-gold-glow hover:brightness-110 transition-all">
+                                Send Priority Inquiry
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-[11px] text-platinum-400">
+                        <span>Concierge Response: &lt; 2 Hours</span>
+                        <span class="text-champagne-400">Escrow Eligible</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-</footer>
 
-<script>
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
+    <!-- ========================================================= -->
+    <!-- VANILLA JAVASCRIPT APPLICATION LOGIC                      -->
+    <!-- ========================================================= -->
+    <script>
+        /**
+         * 1. CURATED SHOWROOM INVENTORY DATASET
+         * High-resolution automotive imagery with reliable fallback handling
+         */
+        const VEHICLES = [
+            {
+                id: 'ign-01',
+                title: '2025 Mercedes-AMG G 63 Magno',
+                year: 2025,
+                make: 'Mercedes-AMG',
+                category: 'Executive SUVs',
+                status: 'In Showroom',
+                origin: 'Germany / EU Spec',
+                price: 248500,
+                mileage: '1,120 mi',
+                powertrain: '4.0L V8 Biturbo (577 hp)',
+                accel: '4.4 sec',
+                exterior: 'G Manufaktur Night Black Magno',
+                interior: 'Bengal Red / Black Nappa',
+                vin: 'Clean • 150-Pt Certified',
+                image: 'https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1200&q=85',
+                description: 'Equipped with AMG Night Package Magno, 22-inch forged cross-spoke wheels, active multicontour massage seating, and Burmester 3D surround sound. Cleared and ready for immediate delivery.'
+            },
+            {
+                id: 'ign-02',
+                title: '2024 Porsche 911 Turbo S (992)',
+                year: 2024,
+                make: 'Porsche',
+                category: 'Performance & Exotics',
+                status: 'In Showroom',
+                origin: 'United States / Miami Hub',
+                price: 264000,
+                mileage: '2,450 mi',
+                powertrain: '3.7L Twin-Turbo Flat-6 (640 hp)',
+                accel: '2.6 sec',
+                exterior: 'GT Silver Metallic',
+                interior: 'Slate Grey / Chalk Full Leather',
+                vin: 'Clean • Ceramic Coated',
+                image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85',
+                description: 'Full front-end PPF protection, PCCB ceramic composite brakes, PASM sport suspension, front axle lift system, and Burmester High-End Surround Sound. Single-owner collector provenance.'
+            },
+            {
+                id: 'ign-03',
+                title: '2025 Mercedes-Maybach S 580',
+                year: 2025,
+                make: 'Mercedes-Maybach',
+                category: 'Luxury Sedans',
+                status: 'In Showroom',
+                origin: 'United States / Newark Hub',
+                price: 219000,
+                mileage: '680 mi',
+                powertrain: '4.0L V8 EQ Boost (496 hp)',
+                accel: '4.7 sec',
+                exterior: 'Obsidian Black / Kalahari Gold',
+                interior: 'Macchiato Beige Exclusive Nappa',
+                vin: 'Clean • Factory Warranty',
+                image: 'https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85',
+                description: 'Executive Rear Seat Package Plus with folding tables, champagne flute cooler, rear-axle steering, E-Active Body Control, and acoustic comfort laminated glass.'
+            },
+            {
+                id: 'ign-04',
+                title: '2025 Range Rover Autobiography LWB',
+                year: 2025,
+                make: 'Land Rover',
+                category: 'Executive SUVs',
+                status: 'In-Transit',
+                origin: 'Canada / Halifax Port',
+                price: 184500,
+                mileage: '410 mi',
+                powertrain: '4.4L Twin-Turbo V8 (523 hp)',
+                accel: '4.5 sec',
+                exterior: 'Santorini Black Metallic',
+                interior: 'Caraway Semi-Aniline Leather',
+                vin: 'Clean • Vessel ETA 9 Days',
+                image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85',
+                description: 'Long-wheelbase SV Bespoke specification featuring 23-inch Diamond Turned wheels, Meridian Signature 1600W audio, rear executive class seating, and deployable side steps.'
+            },
+            {
+                id: 'ign-05',
+                title: '2024 Ferrari Roma V8',
+                year: 2024,
+                make: 'Ferrari',
+                category: 'Performance & Exotics',
+                status: 'In-Transit',
+                origin: 'UAE / Dubai Hub',
+                price: 279000,
+                mileage: '1,890 mi',
+                powertrain: '3.9L Twin-Turbo V8 (612 hp)',
+                accel: '3.3 sec',
+                exterior: 'Grigio Titanio Metallizzato',
+                interior: 'Cuoio Heritage Leather',
+                vin: 'Clean • 7-Yr Maintenance',
+                image: 'https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1200&q=85',
+                description: 'Scuderia Ferrari shields, carbon fiber driver zone with LED shift indicators, Magneride dual-mode suspension, passenger display, and active Ferrari Genuine Maintenance.'
+            },
+            {
+                id: 'ign-06',
+                title: '2025 BMW 760i xDrive Executive',
+                year: 2025,
+                make: 'BMW',
+                category: 'Luxury Sedans',
+                status: 'In Showroom',
+                origin: 'Germany / Munich Hub',
+                price: 138900,
+                mileage: '1,540 mi',
+                powertrain: '4.4L V8 Mild-Hybrid (536 hp)',
+                accel: '4.1 sec',
+                exterior: 'Dravit Grey Metallic',
+                interior: 'Tartufo Merino Leather',
+                vin: 'Clean • 150-Pt Certified',
+                image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85',
+                description: 'Equipped with 31-inch 8K BMW Theater Screen, Bowers & Wilkins Diamond Surround Sound, Sky Lounge panoramic LED roof, and automatic soft-close doors.'
+            }
+        ];
 
-    menuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-    });
+        // State management
+        let activeCategory = 'all';
+        let activeStatus = 'all';
+        let activeKeyword = '';
+        let selectedHub = 'US';
 
-    mobileMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            mobileMenu.classList.add('hidden');
+        // DOM Elements
+        const inventoryGrid = document.getElementById('inventory-grid');
+        const inventoryEmpty = document.getElementById('inventory-empty');
+        const filterStatusBar = document.getElementById('filter-status-bar');
+        const filterStatusText = document.getElementById('filter-status-text');
+
+        /**
+         * Utility: Format Currency (USD)
+         */
+        function formatUSD(amount) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                maximumFractionDigits: 0
+            }).format(amount);
+        }
+
+        /**
+         * Utility: Toast Notification (Non-blocking luxury alert replacement)
+         */
+        function showToast(title, message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto p-4 rounded-2xl bg-obsidian-850 border border-champagne-500/40 shadow-card-luxury flex items-start gap-3.5 animate-fade-up';
+            toast.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-champagne-500/20 text-champagne-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-semibold text-white">${title}</p>
+                    <p class="text-xs text-platinum-300 mt-0.5 leading-relaxed">${message}</p>
+                </div>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4800);
+        }
+
+        /**
+         * 2. RENDER CURATED INVENTORY CARDS
+         */
+        function renderInventory() {
+            const filtered = VEHICLES.filter(car => {
+                // Category check (including Pre-Order / In-Transit special filter)
+                let matchesCat = true;
+                if (activeCategory === 'Pre-Order / In-Transit') {
+                    matchesCat = car.status === 'In-Transit';
+                } else if (activeCategory !== 'all') {
+                    matchesCat = car.category === activeCategory;
+                }
+
+                // Status check
+                const matchesStatus = activeStatus === 'all' || car.status === activeStatus;
+
+                // Keyword check
+                const kw = activeKeyword.trim().toLowerCase();
+                const matchesKeyword = !kw ||
+                    car.title.toLowerCase().includes(kw) ||
+                    car.make.toLowerCase().includes(kw) ||
+                    car.category.toLowerCase().includes(kw) ||
+                    car.origin.toLowerCase().includes(kw);
+
+                return matchesCat && matchesStatus && matchesKeyword;
+            });
+
+            // Update filter status banner
+            if (activeCategory !== 'all' || activeStatus !== 'all' || activeKeyword.trim() !== '') {
+                filterStatusBar.classList.remove('hidden');
+                filterStatusText.textContent = `Displaying ${filtered.length} of ${VEHICLES.length} curated vehicles`;
+            } else {
+                filterStatusBar.classList.add('hidden');
+            }
+
+            if (filtered.length === 0) {
+                inventoryGrid.innerHTML = '';
+                inventoryEmpty.classList.remove('hidden');
+                return;
+            }
+
+            inventoryEmpty.classList.add('hidden');
+            inventoryGrid.innerHTML = filtered.map(car => {
+                const isReady = car.status === 'In Showroom';
+                const statusBadgeClass = isReady
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+
+                return `
+                    <article class="group rounded-3xl bg-obsidian-900 border border-white/[0.08] hover:border-champagne-500/40 overflow-hidden shadow-card-luxury transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <!-- Vehicle Image Container -->
+                            <div class="relative h-56 sm:h-60 overflow-hidden bg-obsidian-850">
+                                <img 
+                                    src="${car.image}" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/800x500/101318/C59B5F?text=${encodeURIComponent(car.title)}';"
+                                    alt="${car.title}" 
+                                    class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                                />
+                                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-transparent to-black/30"></div>
+                                
+                                <!-- Status Pill -->
+                                <div class="absolute top-4 left-4 flex items-center gap-2">
+                                    <span class="px-3 py-1 rounded-full text-[11px] font-semibold border backdrop-blur-md ${statusBadgeClass}">
+                                        ${car.status}
+                                    </span>
+                                </div>
+
+                                <!-- Origin Hub Tag -->
+                                <div class="absolute bottom-3 left-4">
+                                    <span class="text-[11px] font-medium text-platinum-200 bg-obsidian-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/10">
+                                        Origin: ${car.origin}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Vehicle Details -->
+                            <div class="p-6">
+                                <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-champagne-400 font-semibold">
+                                    <span>${car.category}</span>
+                                    <span class="text-platinum-400">${car.mileage}</span>
+                                </div>
+
+                                <h3 class="font-serif text-2xl font-semibold text-white mt-1.5 group-hover:text-champagne-300 transition-colors">
+                                    ${car.title}
+                                </h3>
+
+                                <p class="text-xs text-platinum-400 mt-2 flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-champagne-400"></span>
+                                    <span>${car.powertrain}</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Card Footer: Pricing & Action -->
+                        <div class="px-6 pb-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
+                            <div>
+                                <span class="block text-[10px] uppercase tracking-wider text-platinum-400">Landed Price</span>
+                                <span class="text-lg sm:text-xl font-bold text-white">${formatUSD(car.price)}</span>
+                            </div>
+
+                            <button 
+                                type="button"
+                                onclick="openVehicleModal('${car.id}')"
+                                class="px-4 py-2.5 rounded-xl bg-obsidian-800 hover:bg-champagne-500 text-champagne-300 hover:text-obsidian-950 border border-champagne-500/30 font-semibold text-xs tracking-wide transition-all"
+                            >
+                                View Dossier / Inquire
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * 3. CATEGORY FILTER PILLS & HERO SEARCH HANDLERS
+         */
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-champagne-500', 'text-obsidian-950', 'font-semibold');
+                    b.classList.add('bg-obsidian-800', 'text-platinum-300', 'border', 'border-white/10');
+                });
+                btn.classList.add('active', 'bg-champagne-500', 'text-obsidian-950', 'font-semibold');
+                btn.classList.remove('bg-obsidian-800', 'text-platinum-300', 'border', 'border-white/10');
+
+                activeCategory = btn.getAttribute('data-filter');
+                renderInventory();
+            });
         });
-    });
 
-    document.getElementById('enquiryForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        document.getElementById('formMessage').classList.remove('hidden');
-    });
-</script>
+        document.getElementById('hero-search-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            activeKeyword = document.getElementById('hero-keyword').value;
+            activeCategory = document.getElementById('hero-category').value;
+            activeStatus = document.getElementById('hero-status').value;
 
+            // Sync category pill visual state
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                const isMatch = b.getAttribute('data-filter') === activeCategory;
+                b.classList.toggle('active', isMatch);
+                b.classList.toggle('bg-champagne-500', isMatch);
+                b.classList.toggle('text-obsidian-950', isMatch);
+                b.classList.toggle('font-semibold', isMatch);
+                b.classList.toggle('bg-obsidian-800', !isMatch);
+                b.classList.toggle('text-platinum-300', !isMatch);
+            });
+
+            renderInventory();
+            document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        document.getElementById('reset-filters-btn').addEventListener('click', () => {
+            activeCategory = 'all';
+            activeStatus = 'all';
+            activeKeyword = '';
+            document.getElementById('hero-keyword').value = '';
+            document.getElementById('hero-category').value = 'all';
+            document.getElementById('hero-status').value = 'all';
+
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                const isAll = b.getAttribute('data-filter') === 'all';
+                b.classList.toggle('active', isAll);
+                b.classList.toggle('bg-champagne-500', isAll);
+                b.classList.toggle('text-obsidian-950', isAll);
+                b.classList.toggle('font-semibold', isAll);
+                b.classList.toggle('bg-obsidian-800', !isAll);
+                b.classList.toggle('text-platinum-300', !isAll);
+            });
+
+            renderInventory();
+        });
+
+        /**
+         * 4. VEHICLE DOSSIER MODAL LOGIC
+         */
+        const modal = document.getElementById('vehicle-modal');
+        function openVehicleModal(vehicleId) {
+            const car = VEHICLES.find(v => v.id === vehicleId);
+            if (!car) return;
+
+            document.getElementById('modal-vehicle-id').value = car.id;
+            document.getElementById('modal-image').src = car.image;
+            document.getElementById('modal-category').textContent = car.category;
+            document.getElementById('modal-title').textContent = car.title;
+            document.getElementById('modal-price').textContent = `${formatUSD(car.price)} (Cleared & Delivered)`;
+            document.getElementById('modal-powertrain').textContent = car.powertrain;
+            document.getElementById('modal-mileage').textContent = car.mileage;
+            document.getElementById('modal-accel').textContent = car.accel;
+            document.getElementById('modal-exterior').textContent = car.exterior;
+            document.getElementById('modal-interior').textContent = car.interior;
+            document.getElementById('modal-vin').textContent = car.vin;
+            document.getElementById('modal-description').textContent = car.description;
+            document.getElementById('modal-origin-badge').textContent = `Origin: ${car.origin}`;
+
+            const statusBadge = document.getElementById('modal-status-badge');
+            statusBadge.textContent = car.status;
+            statusBadge.className = car.status === 'In Showroom'
+                ? 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                : 'px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeVehicleModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('close-modal-btn').addEventListener('click', closeVehicleModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeVehicleModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeVehicleModal();
+            }
+        });
+
+        document.getElementById('modal-inquiry-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const title = document.getElementById('modal-title').textContent;
+            closeVehicleModal();
+            e.target.reset();
+            showToast(
+                'Vehicle Dossier Dispatched',
+                `Our Senior Concierge has received your inquiry for the ${title} and will reach out within 2 hours.`
+            );
+        });
+
+        /**
+         * 5. IMPORT LANDED-COST & DUTY ESTIMATOR CALCULATOR
+         */
+        const HUB_RATES = {
+            US:  { baseFreight: 3400, transit: '24–32 Days', dutyAdj: 1.00 },
+            DE:  { baseFreight: 3950, transit: '28–36 Days', dutyAdj: 1.04 },
+            UAE: { baseFreight: 3100, transit: '18–25 Days', dutyAdj: 0.98 },
+            CA:  { baseFreight: 3600, transit: '25–34 Days', dutyAdj: 1.00 }
+        };
+
+        const CATEGORY_DUTY_RATES = {
+            sedan:  0.20,
+            suv:    0.22,
+            exotic: 0.25,
+            ev:     0.12
+        };
+
+        const SHIPPING_MULTIPLIERS = {
+            container: 1.25,
+            roro:      0.85,
+            air:       4.80
+        };
+
+        function calculateLandedCost() {
+            const fob = Number(document.getElementById('est-price-slider').value);
+            const category = document.getElementById('est-category').value;
+            const shipping = document.getElementById('est-shipping').value;
+            const hub = HUB_RATES[selectedHub];
+
+            document.getElementById('est-price-display').textContent = formatUSD(fob);
+
+            const inspectionCost = 950;
+            const marineInsurance = fob * 0.011;
+            const freightCost = Math.round((hub.baseFreight * SHIPPING_MULTIPLIERS[shipping]) + marineInsurance);
+            const dutyRate = CATEGORY_DUTY_RATES[category] * hub.dutyAdj;
+            const customsDuty = Math.round((fob + freightCost) * dutyRate);
+            const conciergeFee = Math.round(fob * 0.035);
+            const totalLanded = fob + inspectionCost + freightCost + customsDuty + conciergeFee;
+
+            document.getElementById('est-transit-time').textContent =
+                shipping === 'air' ? 'Est. Transit: 4–6 Days' : `Est. Transit: ${hub.transit}`;
+            document.getElementById('out-fob').textContent = formatUSD(fob);
+            document.getElementById('out-inspection').textContent = formatUSD(inspectionCost);
+            document.getElementById('out-freight').textContent = formatUSD(freightCost);
+            document.getElementById('out-duty').textContent = formatUSD(customsDuty);
+            document.getElementById('out-fee').textContent = formatUSD(conciergeFee);
+            document.getElementById('out-total').textContent = formatUSD(totalLanded);
+        }
+
+        document.querySelectorAll('.hub-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.hub-btn').forEach(b => {
+                    b.classList.remove('active', 'border-champagne-400', 'bg-champagne-500/15');
+                    b.classList.add('border-white/10', 'bg-obsidian-850');
+                });
+                btn.classList.add('active', 'border-champagne-400', 'bg-champagne-500/15');
+                btn.classList.remove('border-white/10', 'bg-obsidian-850');
+                selectedHub = btn.getAttribute('data-hub');
+                calculateLandedCost();
+            });
+        });
+
+        document.getElementById('est-price-slider').addEventListener('input', calculateLandedCost);
+        document.getElementById('est-category').addEventListener('change', calculateLandedCost);
+        document.getElementById('est-shipping').addEventListener('change', calculateLandedCost);
+
+        document.getElementById('lock-estimate-btn').addEventListener('click', () => {
+            const totalText = document.getElementById('out-total').textContent;
+            const fobText = document.getElementById('out-fob').textContent;
+            const sourcingSection = document.getElementById('sourcing-form-section');
+            const notesField = document.querySelector('#custom-sourcing-form textarea[name="notes"]');
+            notesField.value = `Locked Estimator Dossier — Origin Hub: ${selectedHub}, Target FOB: ${fobText}, Estimated Total Landed: ${totalText}.`;
+            sourcingSection.scrollIntoView({ behavior: 'smooth' });
+            showToast('Estimate Transferred', 'Your landed-cost dossier has been attached to the Bespoke Sourcing form below.');
+        });
+
+        /**
+         * 6. SOURCING FORM, NEWSLETTER & MOBILE MENU
+         */
+        document.getElementById('custom-sourcing-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const spec = formData.get('vehicleSpec');
+            e.target.reset();
+            showToast(
+                'Sourcing Commission Registered',
+                `Our global acquisition desk is now scanning allocations for your ${spec}. Expect 3 vetted options within 24 hours.`
+            );
+        });
+
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.reset();
+            showToast(
+                'Allocation Priority Confirmed',
+                'You have been added to Ignitia Strategies private off-market vehicle alerts.'
+            );
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            mobileMenu.classList.toggle('hidden', !isHidden);
+            iconOpen.classList.toggle('hidden', isHidden);
+            iconClose.classList.toggle('hidden', !isHidden);
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            });
+        });
+
+        // Initialize Page
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        renderInventory();
+        calculateLandedCost();
+    </script>
 </body>
 </html>
